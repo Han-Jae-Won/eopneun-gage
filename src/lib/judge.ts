@@ -1,0 +1,51 @@
+import { isBranch, plain, variants } from "./names.ts";
+import { inRegion } from "./regions.ts";
+import type { Licence, Region } from "./types.ts";
+
+export interface Row extends Licence { open: boolean }
+export type Call =
+  | { answer: "open" | "closed"; licence: Licence }
+  | { answer: "unknown"; reason: string };
+
+const unknown = (reason: string): Call => ({ answer: "unknown", reason });
+const days = (a: string, b: string) => (Date.parse(a) - Date.parse(b)) / 86_400_000;
+const strip = ({ name, address, licensedOn, closedOn, service }: Row): Licence => ({ name, address, licensedOn, closedOn, service });
+/** 층과 호수, 괄호 설명을 뗀 건물 주소 */
+export const building = (address: string) => address.replace(/\s*[,(].*$/, "").trim();
+const shares = (a: string, b: string) => { const x = plain(a), y = plain(b); for (let i = 0; i + 2 <= x.length; i++) if (y.includes(x.slice(i, i + 2))) return true; return false; };
+
+/** 이보다 오래된 폐업은 이름만 같은 다른 가게일 수 있어 정답으로 쓰지 않는다. */
+export const CLOSED_SINCE = "2023-01-01";
+
+/**
+ * AI가 말한 가게를 인허가 기록과 견준다. 영업 중인 가게를 폐업이라 하는 실수를 가장 크게 보고,
+ * 조금이라도 다른 가게일 수 있으면 문제로 쓰지 않는다.
+ * rows는 이름으로 찾은 전국 기록, neighbours는 폐업한 주소에 있는 기록이다.
+ */
+export function judge(name: string, region: Region, rows: Row[], week: string, neighbours: Row[] = []): Call {
+  const names = variants(name);
+  const same = (r: Row) => variants(r.name).some((v) => names.includes(v));
+  const near = (r: Row) => names.some((n) => plain(r.name).includes(n) || (plain(r.name).length >= 3 && n.includes(plain(r.name))));
+  const here = rows.filter((r) => inRegion(r.address, region));
+
+  const open = here.filter((r) => r.open && same(r));
+  if (open.length === 1) return { answer: "open", licence: strip(open[0]) };
+  if (open.length > 1) return unknown("같은 이름으로 영업 중인 곳이 여러 곳");
+  if (here.some((r) => r.open && near(r))) return unknown("비슷한 이름으로 영업 중인 곳이 있음");
+
+  const closed = here.filter((r) => !r.open && r.closedOn && same(r)).sort((a, b) => b.closedOn.localeCompare(a.closedOn));
+  const last = closed[0];
+  if (!last) return unknown("인허가 자료에서 같은 이름을 찾지 못함");
+  if (Math.max(...names.map((n) => n.length)) < 3) return unknown("이름이 너무 짧음");
+  if (last.closedOn < CLOSED_SINCE) return unknown("폐업한 지 오래돼 다른 가게일 수 있음");
+  if (last.closedOn >= week) return unknown("AI가 답한 뒤에 폐업함");
+  if (closed.length > 2) return unknown("같은 이름의 폐업 기록이 여러 건");
+  if (isBranch(name)) return unknown("지점 이름이라 확실하지 않음");
+  if (rows.some((r) => r.open && same(r))) return unknown("같은 이름이 다른 지역에서 영업 중이라 옮겼을 수 있음");
+  const heir = neighbours.find((r) => r.open && building(r.address) === building(last.address)
+    && (shares(r.name, last.name) || (days(r.licensedOn, last.closedOn) >= -120 && days(r.licensedOn, last.closedOn) <= 45)));
+  if (heir) return unknown("폐업 무렵 같은 자리에 새 허가가 나서 이름만 바뀌었을 수 있음");
+  return { answer: "closed", licence: strip(last) };
+}
+/** 폐업 후보일 때만 그 주소를 한 번 더 찾는다. */
+export const closedAt = (c: Call) => (c.answer === "closed" ? building(c.licence.address) : null);

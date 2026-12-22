@@ -1,0 +1,1652 @@
+{
+ "week": "2026-12-20",
+ "checkedOn": "2026-12-24",
+ "asked": 140,
+ "shops": [
+  {
+   "id": "t0",
+   "slug": "t0",
+   "name": "이름이아주긴바닷가언덕위 커피로스터스 앤 베이커리",
+   "region": "busan",
+   "ais": [
+    "Naver AI Tab",
+    "Claude Haiku 5.5"
+   ],
+   "answer": "closed",
+   "licence": {
+    "name": "구름 다방",
+    "address": "부산광역시 시험구 시험로 1, 1층",
+    "licensedOn": "2019-04-01",
+    "closedOn": "2025-01-11",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t1",
+   "slug": "t1",
+   "name": "파도 로스터스",
+   "region": "jeju",
+   "ais": [
+    "Claude Haiku 5.5",
+    "Google AI Overviews",
+    "Naver AI Tab"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "파도 로스터스",
+    "address": "제주특별자치도 시험시 시험로 2, 1층",
+    "licensedOn": "2019-04-02",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t2",
+   "slug": "t2",
+   "name": "노을 커피바",
+   "region": "seoul-mapo",
+   "ais": [
+    "Naver AI Briefing",
+    "Google AI Overviews",
+    "Gemini 3.5 Flash-Lite",
+    "Claude Haiku 5.5"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "노을 커피바",
+    "address": "서울특별시 마포구 시험로 3, 1층",
+    "licensedOn": "2019-04-03",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t3",
+   "slug": "t3",
+   "name": "달빛 빵공장",
+   "region": "daejeon",
+   "ais": [
+    "Claude Haiku 5.5",
+    "Google AI Overviews",
+    "Naver AI Tab",
+    "GPT-6 Luna"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "달빛 빵공장",
+    "address": "대전광역시 시험구 시험로 4, 1층",
+    "licensedOn": "2019-04-04",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t4",
+   "slug": "t4",
+   "name": "돌담 제과소",
+   "region": "gangneung",
+   "ais": [
+    "Naver AI Briefing"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "돌담 제과소",
+    "address": "강원특별자치도 강릉시 시험로 5, 1층",
+    "licensedOn": "2019-04-05",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t5",
+   "slug": "t5",
+   "name": "솔방울 찻집",
+   "region": "gg-suwon",
+   "ais": [
+    "GPT-6 Luna",
+    "Gemini 3.5 Flash-Lite",
+    "Claude Haiku 5.5",
+    "Naver AI Tab"
+   ],
+   "answer": "closed",
+   "licence": {
+    "name": "솔방울 찻집",
+    "address": "경기도 수원시 시험로 6, 1층",
+    "licensedOn": "2019-04-06",
+    "closedOn": "2025-06-11",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t6",
+   "slug": "t6",
+   "name": "물결 커피상회",
+   "region": "busan",
+   "ais": [
+    "Claude Haiku 5.5"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "물결 커피상회",
+    "address": "부산광역시 시험구 시험로 7, 1층",
+    "licensedOn": "2019-04-07",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t7",
+   "slug": "t7",
+   "name": "모래 다방",
+   "region": "jeju",
+   "ais": [
+    "Naver AI Briefing"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "모래 다방",
+    "address": "제주특별자치도 시험시 시험로 8, 1층",
+    "licensedOn": "2019-04-08",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t8",
+   "slug": "t8",
+   "name": "단풍 로스터스",
+   "region": "seoul-mapo",
+   "ais": [
+    "Google AI Overviews"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "단풍 로스터스",
+    "address": "서울특별시 마포구 시험로 9, 1층",
+    "licensedOn": "2019-04-09",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t9",
+   "slug": "t9",
+   "name": "새벽 커피바",
+   "region": "daejeon",
+   "ais": [
+    "Google AI Overviews",
+    "Claude Haiku 5.5"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "새벽 커피바",
+    "address": "대전광역시 시험구 시험로 10, 1층",
+    "licensedOn": "2019-04-01",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t10",
+   "slug": "t10",
+   "name": "안개 빵공장",
+   "region": "gangneung",
+   "ais": [
+    "Google AI Overviews",
+    "Naver AI Briefing"
+   ],
+   "answer": "closed",
+   "licence": {
+    "name": "안개 빵공장",
+    "address": "강원특별자치도 강릉시 시험로 11, 1층",
+    "licensedOn": "2019-04-02",
+    "closedOn": "2025-02-11",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t11",
+   "slug": "t11",
+   "name": "마루 제과소",
+   "region": "gg-suwon",
+   "ais": [
+    "GPT-6 Luna",
+    "Gemini 3.5 Flash-Lite"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "마루 제과소",
+    "address": "경기도 수원시 시험로 12, 1층",
+    "licensedOn": "2019-04-03",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t12",
+   "slug": "t12",
+   "name": "등대 찻집",
+   "region": "busan",
+   "ais": [
+    "Google AI Overviews",
+    "GPT-6 Luna"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "등대 찻집",
+    "address": "부산광역시 시험구 시험로 13, 1층",
+    "licensedOn": "2019-04-04",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t13",
+   "slug": "t13",
+   "name": "조약돌 커피상회",
+   "region": "jeju",
+   "ais": [
+    "Google AI Overviews"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "조약돌 커피상회",
+    "address": "제주특별자치도 시험시 시험로 14, 1층",
+    "licensedOn": "2019-04-05",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t14",
+   "slug": "t14",
+   "name": "버드나무 다방",
+   "region": "seoul-mapo",
+   "ais": [
+    "Gemini 3.5 Flash-Lite"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "버드나무 다방",
+    "address": "서울특별시 마포구 시험로 15, 1층",
+    "licensedOn": "2019-04-06",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t15",
+   "slug": "t15",
+   "name": "구름 커피상회",
+   "region": "daejeon",
+   "ais": [
+    "Claude Haiku 5.5",
+    "GPT-6 Luna",
+    "Google AI Overviews"
+   ],
+   "answer": "closed",
+   "licence": {
+    "name": "구름 커피상회",
+    "address": "대전광역시 시험구 시험로 16, 1층",
+    "licensedOn": "2019-04-07",
+    "closedOn": "2025-07-11",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t16",
+   "slug": "t16",
+   "name": "파도 다방",
+   "region": "gangneung",
+   "ais": [
+    "GPT-6 Luna",
+    "Naver AI Briefing"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "파도 다방",
+    "address": "강원특별자치도 강릉시 시험로 17, 1층",
+    "licensedOn": "2019-04-08",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t17",
+   "slug": "t17",
+   "name": "노을 로스터스",
+   "region": "gg-suwon",
+   "ais": [
+    "Naver AI Tab",
+    "Google AI Overviews",
+    "Claude Haiku 5.5",
+    "Gemini 3.5 Flash-Lite"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "노을 로스터스",
+    "address": "경기도 수원시 시험로 18, 1층",
+    "licensedOn": "2019-04-09",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t18",
+   "slug": "t18",
+   "name": "달빛 커피바",
+   "region": "busan",
+   "ais": [
+    "Naver AI Briefing",
+    "Google AI Overviews"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "달빛 커피바",
+    "address": "부산광역시 시험구 시험로 19, 1층",
+    "licensedOn": "2019-04-01",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t19",
+   "slug": "t19",
+   "name": "돌담 빵공장",
+   "region": "jeju",
+   "ais": [
+    "Naver AI Briefing",
+    "Gemini 3.5 Flash-Lite",
+    "GPT-6 Luna",
+    "Google AI Overviews"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "돌담 빵공장",
+    "address": "제주특별자치도 시험시 시험로 20, 1층",
+    "licensedOn": "2019-04-02",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t20",
+   "slug": "t20",
+   "name": "솔방울 제과소",
+   "region": "seoul-mapo",
+   "ais": [
+    "Claude Haiku 5.5",
+    "Google AI Overviews",
+    "Naver AI Briefing"
+   ],
+   "answer": "closed",
+   "licence": {
+    "name": "솔방울 제과소",
+    "address": "서울특별시 마포구 시험로 21, 1층",
+    "licensedOn": "2019-04-03",
+    "closedOn": "2025-03-11",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t21",
+   "slug": "t21",
+   "name": "물결 찻집",
+   "region": "daejeon",
+   "ais": [
+    "Naver AI Tab",
+    "Google AI Overviews"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "물결 찻집",
+    "address": "대전광역시 시험구 시험로 22, 1층",
+    "licensedOn": "2019-04-04",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t22",
+   "slug": "t22",
+   "name": "모래 커피상회",
+   "region": "gangneung",
+   "ais": [
+    "Google AI Overviews",
+    "Claude Haiku 5.5",
+    "Naver AI Briefing"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "모래 커피상회",
+    "address": "강원특별자치도 강릉시 시험로 23, 1층",
+    "licensedOn": "2019-04-05",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t23",
+   "slug": "t23",
+   "name": "단풍 다방",
+   "region": "gg-suwon",
+   "ais": [
+    "GPT-6 Luna"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "단풍 다방",
+    "address": "경기도 수원시 시험로 24, 1층",
+    "licensedOn": "2019-04-06",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t24",
+   "slug": "t24",
+   "name": "새벽 로스터스",
+   "region": "busan",
+   "ais": [
+    "Naver AI Briefing",
+    "Gemini 3.5 Flash-Lite",
+    "Naver AI Tab",
+    "GPT-6 Luna"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "새벽 로스터스",
+    "address": "부산광역시 시험구 시험로 25, 1층",
+    "licensedOn": "2019-04-07",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t25",
+   "slug": "t25",
+   "name": "안개 커피바",
+   "region": "jeju",
+   "ais": [
+    "Claude Haiku 5.5",
+    "Gemini 3.5 Flash-Lite"
+   ],
+   "answer": "closed",
+   "licence": {
+    "name": "안개 커피바",
+    "address": "제주특별자치도 시험시 시험로 26, 1층",
+    "licensedOn": "2019-04-08",
+    "closedOn": "2025-08-11",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t26",
+   "slug": "t26",
+   "name": "마루 빵공장",
+   "region": "seoul-mapo",
+   "ais": [
+    "Google AI Overviews",
+    "Naver AI Tab"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "마루 빵공장",
+    "address": "서울특별시 마포구 시험로 27, 1층",
+    "licensedOn": "2019-04-09",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t27",
+   "slug": "t27",
+   "name": "등대 제과소",
+   "region": "daejeon",
+   "ais": [
+    "Naver AI Tab",
+    "GPT-6 Luna",
+    "Google AI Overviews"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "등대 제과소",
+    "address": "대전광역시 시험구 시험로 28, 1층",
+    "licensedOn": "2019-04-01",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t28",
+   "slug": "t28",
+   "name": "조약돌 찻집",
+   "region": "gangneung",
+   "ais": [
+    "Naver AI Briefing",
+    "Naver AI Tab",
+    "Claude Haiku 5.5"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "조약돌 찻집",
+    "address": "강원특별자치도 강릉시 시험로 29, 1층",
+    "licensedOn": "2019-04-02",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t29",
+   "slug": "t29",
+   "name": "버드나무 커피상회",
+   "region": "gg-suwon",
+   "ais": [
+    "Naver AI Briefing",
+    "Naver AI Tab",
+    "Gemini 3.5 Flash-Lite",
+    "GPT-6 Luna"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "버드나무 커피상회",
+    "address": "경기도 수원시 시험로 30, 1층",
+    "licensedOn": "2019-04-03",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t30",
+   "slug": "t30",
+   "name": "구름 찻집",
+   "region": "busan",
+   "ais": [
+    "Google AI Overviews",
+    "Claude Haiku 5.5"
+   ],
+   "answer": "closed",
+   "licence": {
+    "name": "구름 찻집",
+    "address": "부산광역시 시험구 시험로 31, 1층",
+    "licensedOn": "2019-04-04",
+    "closedOn": "2025-04-11",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t31",
+   "slug": "t31",
+   "name": "파도 커피상회",
+   "region": "jeju",
+   "ais": [
+    "GPT-6 Luna",
+    "Naver AI Tab",
+    "Gemini 3.5 Flash-Lite",
+    "Naver AI Briefing"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "파도 커피상회",
+    "address": "제주특별자치도 시험시 시험로 32, 1층",
+    "licensedOn": "2019-04-05",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t32",
+   "slug": "t32",
+   "name": "노을 다방",
+   "region": "seoul-mapo",
+   "ais": [
+    "Google AI Overviews",
+    "GPT-6 Luna",
+    "Naver AI Briefing",
+    "Gemini 3.5 Flash-Lite"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "노을 다방",
+    "address": "서울특별시 마포구 시험로 33, 1층",
+    "licensedOn": "2019-04-06",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t33",
+   "slug": "t33",
+   "name": "달빛 로스터스",
+   "region": "daejeon",
+   "ais": [
+    "Naver AI Tab"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "달빛 로스터스",
+    "address": "대전광역시 시험구 시험로 34, 1층",
+    "licensedOn": "2019-04-07",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t34",
+   "slug": "t34",
+   "name": "돌담 커피바",
+   "region": "gangneung",
+   "ais": [
+    "Google AI Overviews",
+    "Naver AI Tab",
+    "Claude Haiku 5.5"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "돌담 커피바",
+    "address": "강원특별자치도 강릉시 시험로 35, 1층",
+    "licensedOn": "2019-04-08",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t35",
+   "slug": "t35",
+   "name": "솔방울 빵공장",
+   "region": "gg-suwon",
+   "ais": [
+    "Naver AI Briefing",
+    "Gemini 3.5 Flash-Lite"
+   ],
+   "answer": "closed",
+   "licence": {
+    "name": "솔방울 빵공장",
+    "address": "경기도 수원시 시험로 36, 1층",
+    "licensedOn": "2019-04-09",
+    "closedOn": "2025-09-11",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t36",
+   "slug": "t36",
+   "name": "물결 제과소",
+   "region": "busan",
+   "ais": [
+    "Claude Haiku 5.5",
+    "Naver AI Tab"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "물결 제과소",
+    "address": "부산광역시 시험구 시험로 37, 1층",
+    "licensedOn": "2019-04-01",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t37",
+   "slug": "t37",
+   "name": "모래 찻집",
+   "region": "jeju",
+   "ais": [
+    "Claude Haiku 5.5",
+    "Naver AI Briefing",
+    "Naver AI Tab"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "모래 찻집",
+    "address": "제주특별자치도 시험시 시험로 38, 1층",
+    "licensedOn": "2019-04-02",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t38",
+   "slug": "t38",
+   "name": "단풍 커피상회",
+   "region": "seoul-mapo",
+   "ais": [
+    "Google AI Overviews"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "단풍 커피상회",
+    "address": "서울특별시 마포구 시험로 39, 1층",
+    "licensedOn": "2019-04-03",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t39",
+   "slug": "t39",
+   "name": "새벽 다방",
+   "region": "daejeon",
+   "ais": [
+    "GPT-6 Luna"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "새벽 다방",
+    "address": "대전광역시 시험구 시험로 40, 1층",
+    "licensedOn": "2019-04-04",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t40",
+   "slug": "t40",
+   "name": "안개 로스터스",
+   "region": "gangneung",
+   "ais": [
+    "GPT-6 Luna",
+    "Claude Haiku 5.5"
+   ],
+   "answer": "closed",
+   "licence": {
+    "name": "안개 로스터스",
+    "address": "강원특별자치도 강릉시 시험로 41, 1층",
+    "licensedOn": "2019-04-05",
+    "closedOn": "2025-05-11",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t41",
+   "slug": "t41",
+   "name": "마루 커피바",
+   "region": "gg-suwon",
+   "ais": [
+    "GPT-6 Luna",
+    "Naver AI Briefing"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "마루 커피바",
+    "address": "경기도 수원시 시험로 42, 1층",
+    "licensedOn": "2019-04-06",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t42",
+   "slug": "t42",
+   "name": "등대 빵공장",
+   "region": "busan",
+   "ais": [
+    "Gemini 3.5 Flash-Lite"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "등대 빵공장",
+    "address": "부산광역시 시험구 시험로 43, 1층",
+    "licensedOn": "2019-04-07",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t43",
+   "slug": "t43",
+   "name": "조약돌 제과소",
+   "region": "jeju",
+   "ais": [
+    "GPT-6 Luna",
+    "Naver AI Tab"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "조약돌 제과소",
+    "address": "제주특별자치도 시험시 시험로 44, 1층",
+    "licensedOn": "2019-04-08",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t44",
+   "slug": "t44",
+   "name": "버드나무 찻집",
+   "region": "seoul-mapo",
+   "ais": [
+    "Naver AI Briefing",
+    "GPT-6 Luna"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "버드나무 찻집",
+    "address": "서울특별시 마포구 시험로 45, 1층",
+    "licensedOn": "2019-04-09",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t45",
+   "slug": "t45",
+   "name": "구름 제과소",
+   "region": "daejeon",
+   "ais": [
+    "Google AI Overviews",
+    "GPT-6 Luna",
+    "Naver AI Briefing"
+   ],
+   "answer": "closed",
+   "licence": {
+    "name": "구름 제과소",
+    "address": "대전광역시 시험구 시험로 46, 1층",
+    "licensedOn": "2019-04-01",
+    "closedOn": "2025-01-11",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t46",
+   "slug": "t46",
+   "name": "파도 찻집",
+   "region": "gangneung",
+   "ais": [
+    "Claude Haiku 5.5",
+    "Naver AI Briefing",
+    "GPT-6 Luna",
+    "Gemini 3.5 Flash-Lite"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "파도 찻집",
+    "address": "강원특별자치도 강릉시 시험로 47, 1층",
+    "licensedOn": "2019-04-02",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t47",
+   "slug": "t47",
+   "name": "노을 커피상회",
+   "region": "gg-suwon",
+   "ais": [
+    "Google AI Overviews",
+    "Gemini 3.5 Flash-Lite",
+    "GPT-6 Luna"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "노을 커피상회",
+    "address": "경기도 수원시 시험로 48, 1층",
+    "licensedOn": "2019-04-03",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t48",
+   "slug": "t48",
+   "name": "달빛 다방",
+   "region": "busan",
+   "ais": [
+    "GPT-6 Luna"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "달빛 다방",
+    "address": "부산광역시 시험구 시험로 49, 1층",
+    "licensedOn": "2019-04-04",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t49",
+   "slug": "t49",
+   "name": "돌담 로스터스",
+   "region": "jeju",
+   "ais": [
+    "Naver AI Tab",
+    "Google AI Overviews"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "돌담 로스터스",
+    "address": "제주특별자치도 시험시 시험로 50, 1층",
+    "licensedOn": "2019-04-05",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t50",
+   "slug": "t50",
+   "name": "솔방울 커피바",
+   "region": "seoul-mapo",
+   "ais": [
+    "Gemini 3.5 Flash-Lite"
+   ],
+   "answer": "closed",
+   "licence": {
+    "name": "솔방울 커피바",
+    "address": "서울특별시 마포구 시험로 51, 1층",
+    "licensedOn": "2019-04-06",
+    "closedOn": "2025-06-11",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t51",
+   "slug": "t51",
+   "name": "물결 빵공장",
+   "region": "daejeon",
+   "ais": [
+    "Google AI Overviews"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "물결 빵공장",
+    "address": "대전광역시 시험구 시험로 52, 1층",
+    "licensedOn": "2019-04-07",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t52",
+   "slug": "t52",
+   "name": "모래 제과소",
+   "region": "gangneung",
+   "ais": [
+    "Claude Haiku 5.5",
+    "Gemini 3.5 Flash-Lite"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "모래 제과소",
+    "address": "강원특별자치도 강릉시 시험로 53, 1층",
+    "licensedOn": "2019-04-08",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t53",
+   "slug": "t53",
+   "name": "단풍 찻집",
+   "region": "gg-suwon",
+   "ais": [
+    "Naver AI Briefing",
+    "Naver AI Tab",
+    "Google AI Overviews",
+    "GPT-6 Luna"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "단풍 찻집",
+    "address": "경기도 수원시 시험로 54, 1층",
+    "licensedOn": "2019-04-09",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t54",
+   "slug": "t54",
+   "name": "새벽 커피상회",
+   "region": "busan",
+   "ais": [
+    "Naver AI Briefing",
+    "Naver AI Tab"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "새벽 커피상회",
+    "address": "부산광역시 시험구 시험로 55, 1층",
+    "licensedOn": "2019-04-01",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t55",
+   "slug": "t55",
+   "name": "안개 다방",
+   "region": "jeju",
+   "ais": [
+    "Gemini 3.5 Flash-Lite",
+    "Naver AI Tab",
+    "Claude Haiku 5.5",
+    "Naver AI Briefing"
+   ],
+   "answer": "closed",
+   "licence": {
+    "name": "안개 다방",
+    "address": "제주특별자치도 시험시 시험로 56, 1층",
+    "licensedOn": "2019-04-02",
+    "closedOn": "2025-02-11",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t56",
+   "slug": "t56",
+   "name": "마루 로스터스",
+   "region": "seoul-mapo",
+   "ais": [
+    "Naver AI Briefing",
+    "Google AI Overviews",
+    "Claude Haiku 5.5"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "마루 로스터스",
+    "address": "서울특별시 마포구 시험로 57, 1층",
+    "licensedOn": "2019-04-03",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t57",
+   "slug": "t57",
+   "name": "등대 커피바",
+   "region": "daejeon",
+   "ais": [
+    "Gemini 3.5 Flash-Lite",
+    "Naver AI Briefing",
+    "Claude Haiku 5.5"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "등대 커피바",
+    "address": "대전광역시 시험구 시험로 58, 1층",
+    "licensedOn": "2019-04-04",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t58",
+   "slug": "t58",
+   "name": "조약돌 빵공장",
+   "region": "gangneung",
+   "ais": [
+    "Claude Haiku 5.5",
+    "Naver AI Briefing",
+    "GPT-6 Luna"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "조약돌 빵공장",
+    "address": "강원특별자치도 강릉시 시험로 59, 1층",
+    "licensedOn": "2019-04-05",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t59",
+   "slug": "t59",
+   "name": "버드나무 제과소",
+   "region": "gg-suwon",
+   "ais": [
+    "Naver AI Briefing",
+    "Gemini 3.5 Flash-Lite",
+    "Google AI Overviews"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "버드나무 제과소",
+    "address": "경기도 수원시 시험로 60, 1층",
+    "licensedOn": "2019-04-06",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t60",
+   "slug": "t60",
+   "name": "구름 빵공장",
+   "region": "busan",
+   "ais": [
+    "Gemini 3.5 Flash-Lite",
+    "Claude Haiku 5.5",
+    "Naver AI Tab"
+   ],
+   "answer": "closed",
+   "licence": {
+    "name": "구름 빵공장",
+    "address": "부산광역시 시험구 시험로 61, 1층",
+    "licensedOn": "2019-04-07",
+    "closedOn": "2025-07-11",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t61",
+   "slug": "t61",
+   "name": "파도 제과소",
+   "region": "jeju",
+   "ais": [
+    "Naver AI Tab",
+    "Google AI Overviews"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "파도 제과소",
+    "address": "제주특별자치도 시험시 시험로 62, 1층",
+    "licensedOn": "2019-04-08",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t62",
+   "slug": "t62",
+   "name": "노을 찻집",
+   "region": "seoul-mapo",
+   "ais": [
+    "Naver AI Briefing",
+    "Naver AI Tab"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "노을 찻집",
+    "address": "서울특별시 마포구 시험로 63, 1층",
+    "licensedOn": "2019-04-09",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t63",
+   "slug": "t63",
+   "name": "달빛 커피상회",
+   "region": "daejeon",
+   "ais": [
+    "Google AI Overviews"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "달빛 커피상회",
+    "address": "대전광역시 시험구 시험로 64, 1층",
+    "licensedOn": "2019-04-01",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t64",
+   "slug": "t64",
+   "name": "돌담 다방",
+   "region": "gangneung",
+   "ais": [
+    "GPT-6 Luna",
+    "Claude Haiku 5.5"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "돌담 다방",
+    "address": "강원특별자치도 강릉시 시험로 65, 1층",
+    "licensedOn": "2019-04-02",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t65",
+   "slug": "t65",
+   "name": "솔방울 로스터스",
+   "region": "gg-suwon",
+   "ais": [
+    "Naver AI Tab",
+    "Google AI Overviews"
+   ],
+   "answer": "closed",
+   "licence": {
+    "name": "솔방울 로스터스",
+    "address": "경기도 수원시 시험로 66, 1층",
+    "licensedOn": "2019-04-03",
+    "closedOn": "2025-03-11",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t66",
+   "slug": "t66",
+   "name": "물결 커피바",
+   "region": "busan",
+   "ais": [
+    "Google AI Overviews",
+    "Claude Haiku 5.5"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "물결 커피바",
+    "address": "부산광역시 시험구 시험로 67, 1층",
+    "licensedOn": "2019-04-04",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t67",
+   "slug": "t67",
+   "name": "모래 빵공장",
+   "region": "jeju",
+   "ais": [
+    "GPT-6 Luna",
+    "Naver AI Tab",
+    "Google AI Overviews",
+    "Claude Haiku 5.5"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "모래 빵공장",
+    "address": "제주특별자치도 시험시 시험로 68, 1층",
+    "licensedOn": "2019-04-05",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t68",
+   "slug": "t68",
+   "name": "단풍 제과소",
+   "region": "seoul-mapo",
+   "ais": [
+    "Naver AI Tab",
+    "Google AI Overviews",
+    "GPT-6 Luna"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "단풍 제과소",
+    "address": "서울특별시 마포구 시험로 69, 1층",
+    "licensedOn": "2019-04-06",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t69",
+   "slug": "t69",
+   "name": "새벽 찻집",
+   "region": "daejeon",
+   "ais": [
+    "Gemini 3.5 Flash-Lite"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "새벽 찻집",
+    "address": "대전광역시 시험구 시험로 70, 1층",
+    "licensedOn": "2019-04-07",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t70",
+   "slug": "t70",
+   "name": "안개 커피상회",
+   "region": "gangneung",
+   "ais": [
+    "GPT-6 Luna",
+    "Naver AI Tab"
+   ],
+   "answer": "closed",
+   "licence": {
+    "name": "안개 커피상회",
+    "address": "강원특별자치도 강릉시 시험로 71, 1층",
+    "licensedOn": "2019-04-08",
+    "closedOn": "2025-08-11",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t71",
+   "slug": "t71",
+   "name": "마루 다방",
+   "region": "gg-suwon",
+   "ais": [
+    "GPT-6 Luna",
+    "Google AI Overviews"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "마루 다방",
+    "address": "경기도 수원시 시험로 72, 1층",
+    "licensedOn": "2019-04-09",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t72",
+   "slug": "t72",
+   "name": "등대 로스터스",
+   "region": "busan",
+   "ais": [
+    "GPT-6 Luna",
+    "Claude Haiku 5.5"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "등대 로스터스",
+    "address": "부산광역시 시험구 시험로 73, 1층",
+    "licensedOn": "2019-04-01",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t73",
+   "slug": "t73",
+   "name": "조약돌 커피바",
+   "region": "jeju",
+   "ais": [
+    "Naver AI Tab",
+    "GPT-6 Luna",
+    "Google AI Overviews",
+    "Naver AI Briefing"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "조약돌 커피바",
+    "address": "제주특별자치도 시험시 시험로 74, 1층",
+    "licensedOn": "2019-04-02",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t74",
+   "slug": "t74",
+   "name": "버드나무 빵공장",
+   "region": "seoul-mapo",
+   "ais": [
+    "Claude Haiku 5.5",
+    "Naver AI Briefing"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "버드나무 빵공장",
+    "address": "서울특별시 마포구 시험로 75, 1층",
+    "licensedOn": "2019-04-03",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t75",
+   "slug": "t75",
+   "name": "구름 커피바",
+   "region": "daejeon",
+   "ais": [
+    "Gemini 3.5 Flash-Lite"
+   ],
+   "answer": "closed",
+   "licence": {
+    "name": "구름 커피바",
+    "address": "대전광역시 시험구 시험로 76, 1층",
+    "licensedOn": "2019-04-04",
+    "closedOn": "2025-04-11",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t76",
+   "slug": "t76",
+   "name": "파도 빵공장",
+   "region": "gangneung",
+   "ais": [
+    "Gemini 3.5 Flash-Lite",
+    "Naver AI Tab"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "파도 빵공장",
+    "address": "강원특별자치도 강릉시 시험로 77, 1층",
+    "licensedOn": "2019-04-05",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t77",
+   "slug": "t77",
+   "name": "노을 제과소",
+   "region": "gg-suwon",
+   "ais": [
+    "GPT-6 Luna",
+    "Naver AI Briefing"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "노을 제과소",
+    "address": "경기도 수원시 시험로 78, 1층",
+    "licensedOn": "2019-04-06",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t78",
+   "slug": "t78",
+   "name": "달빛 찻집",
+   "region": "busan",
+   "ais": [
+    "GPT-6 Luna",
+    "Naver AI Briefing",
+    "Naver AI Tab"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "달빛 찻집",
+    "address": "부산광역시 시험구 시험로 79, 1층",
+    "licensedOn": "2019-04-07",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t79",
+   "slug": "t79",
+   "name": "돌담 커피상회",
+   "region": "jeju",
+   "ais": [
+    "GPT-6 Luna"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "돌담 커피상회",
+    "address": "제주특별자치도 시험시 시험로 80, 1층",
+    "licensedOn": "2019-04-08",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t80",
+   "slug": "t80",
+   "name": "솔방울 다방",
+   "region": "seoul-mapo",
+   "ais": [
+    "Naver AI Tab",
+    "Google AI Overviews"
+   ],
+   "answer": "closed",
+   "licence": {
+    "name": "솔방울 다방",
+    "address": "서울특별시 마포구 시험로 81, 1층",
+    "licensedOn": "2019-04-09",
+    "closedOn": "2025-09-11",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t81",
+   "slug": "t81",
+   "name": "물결 로스터스",
+   "region": "daejeon",
+   "ais": [
+    "Naver AI Tab",
+    "Naver AI Briefing"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "물결 로스터스",
+    "address": "대전광역시 시험구 시험로 82, 1층",
+    "licensedOn": "2019-04-01",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t82",
+   "slug": "t82",
+   "name": "모래 커피바",
+   "region": "gangneung",
+   "ais": [
+    "GPT-6 Luna"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "모래 커피바",
+    "address": "강원특별자치도 강릉시 시험로 83, 1층",
+    "licensedOn": "2019-04-02",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t83",
+   "slug": "t83",
+   "name": "단풍 빵공장",
+   "region": "gg-suwon",
+   "ais": [
+    "Google AI Overviews"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "단풍 빵공장",
+    "address": "경기도 수원시 시험로 84, 1층",
+    "licensedOn": "2019-04-03",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t84",
+   "slug": "t84",
+   "name": "새벽 제과소",
+   "region": "busan",
+   "ais": [
+    "Google AI Overviews"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "새벽 제과소",
+    "address": "부산광역시 시험구 시험로 85, 1층",
+    "licensedOn": "2019-04-04",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t85",
+   "slug": "t85",
+   "name": "안개 찻집",
+   "region": "jeju",
+   "ais": [
+    "Gemini 3.5 Flash-Lite",
+    "GPT-6 Luna"
+   ],
+   "answer": "closed",
+   "licence": {
+    "name": "안개 찻집",
+    "address": "제주특별자치도 시험시 시험로 86, 1층",
+    "licensedOn": "2019-04-05",
+    "closedOn": "2025-05-11",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t86",
+   "slug": "t86",
+   "name": "마루 커피상회",
+   "region": "seoul-mapo",
+   "ais": [
+    "Naver AI Tab"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "마루 커피상회",
+    "address": "서울특별시 마포구 시험로 87, 1층",
+    "licensedOn": "2019-04-06",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t87",
+   "slug": "t87",
+   "name": "등대 다방",
+   "region": "daejeon",
+   "ais": [
+    "Claude Haiku 5.5",
+    "Naver AI Tab",
+    "Gemini 3.5 Flash-Lite",
+    "GPT-6 Luna"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "등대 다방",
+    "address": "대전광역시 시험구 시험로 88, 1층",
+    "licensedOn": "2019-04-07",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t88",
+   "slug": "t88",
+   "name": "조약돌 로스터스",
+   "region": "gangneung",
+   "ais": [
+    "GPT-6 Luna"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "조약돌 로스터스",
+    "address": "강원특별자치도 강릉시 시험로 89, 1층",
+    "licensedOn": "2019-04-08",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  },
+  {
+   "id": "t89",
+   "slug": "t89",
+   "name": "버드나무 커피바",
+   "region": "gg-suwon",
+   "ais": [
+    "GPT-6 Luna",
+    "Naver AI Tab",
+    "Claude Haiku 5.5"
+   ],
+   "answer": "open",
+   "licence": {
+    "name": "버드나무 커피바",
+    "address": "경기도 수원시 시험로 90, 1층",
+    "licensedOn": "2019-04-09",
+    "closedOn": "",
+    "service": "휴게음식점"
+   }
+  }
+ ]
+}

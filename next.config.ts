@@ -1,0 +1,9 @@
+import type { NextConfig } from "next";
+
+const nextConfig: NextConfig = {
+  // 공유 그림은 요청 때 글꼴 파일을 읽으므로 배포 묶음에 넣어야 한다.
+  outputFileTracingIncludes: { "/api/card": ["./assets/fonts/*.otf"] },
+  turbopack: { rules: { "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" } } },
+};
+
+export default nextConfig;

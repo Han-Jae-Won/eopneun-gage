@@ -1,0 +1,49 @@
+import "server-only";
+import type { Row } from "./judge.ts";
+
+/** 카페는 세 가지 허가로 나뉘어 등록된다. 하나라도 빠뜨리면 영업 중인 곳을 폐업으로 잘못 볼 수 있다. */
+const SERVICES = [["rest_cafes", "휴게음식점"], ["general_restaurants", "일반음식점"], ["bakeries", "제과점영업"]] as const;
+const ROWS = 100;
+type Item = Record<string, string | null>;
+interface Body { response?: { header?: { resultCode?: string }; body?: { totalCount?: number | string; items?: { item?: Item | Item[] } | "" } } }
+
+const date = (v: string | null | undefined) => (v ?? "").replace(/^(\d{4})(\d{2})(\d{2})$/, "$1-$2-$3").slice(0, 10);
+
+export function readRows(json: Body, service: string): { rows: Row[]; total: number } {
+  if (!["0", "00"].includes(json.response?.header?.resultCode ?? "")) throw new Error(`인허가 조회 결과 ${json.response?.header?.resultCode ?? "없음"}`);
+  const item = (json.response?.body?.items || {}).item ?? [];
+  const items = Array.isArray(item) ? item : [item];
+  const rows = items.map((x): Row => ({
+    name: x.BPLC_NM ?? "", address: x.ROAD_NM_ADDR || x.LOTNO_ADDR || "", service,
+    licensedOn: date(x.LCPMT_YMD), closedOn: date(x.CLSBIZ_YMD),
+    open: /영업|정상|휴업/.test(x.SALS_STTS_NM ?? "") && !/폐업|취소|말소/.test(x.SALS_STTS_NM ?? ""),
+  }));
+  return { rows, total: Number(json.response?.body?.totalCount ?? rows.length) };
+}
+
+async function ask(path: string, label: string, field: string, value: string) {
+  const key = process.env.DATAGOKR_KEY;
+  if (!key) throw new Error("DATAGOKR_KEY가 없습니다.");
+  const q = new URLSearchParams({ serviceKey: key, pageNo: "1", numOfRows: String(ROWS), returnType: "json", [`cond[${field}::LIKE]`]: value });
+  let last: unknown;
+  // 이 서비스는 연결이 가끔 끊겨 세 번까지 다시 부른다.
+  for (let i = 0; i < 3; i++) {
+    try {
+      const res = await fetch(`https://apis.data.go.kr/1741000/${path}/info?${q}`, { next: { revalidate: 86_400 }, signal: AbortSignal.timeout(8_000) });
+      if (res.ok) return readRows((await res.json()) as Body, label);
+      last = new Error(`인허가 조회 응답 ${res.status}`);
+      if (res.status === 429 || res.status === 401 || res.status === 403) break;
+    } catch (e) { last = e; }
+    await new Promise((r) => setTimeout(r, 400 * (i + 1)));
+  }
+  // 요청 주소에 키가 들어 있어 원래 오류 대신 짧은 설명만 남긴다.
+  throw new Error(last instanceof Error && last.message.startsWith("인허가") ? last.message : "인허가 조회에 연결하지 못했습니다.");
+}
+
+/** 세 허가를 모두 찾는다. 결과가 100건을 넘어 잘리면 판정할 수 없으므로 null을 준다. */
+async function find(field: string, value: string): Promise<Row[] | null> {
+  const got = await Promise.all(SERVICES.map(([path, label]) => ask(path, label, field, value)));
+  return got.some((g) => g.total > g.rows.length) ? null : got.flatMap((g) => g.rows);
+}
+export const findByName = (name: string) => find("BPLC_NM", name);
+export const findByAddress = (address: string) => find("ROAD_NM_ADDR", address);
