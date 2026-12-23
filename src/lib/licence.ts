@@ -2,7 +2,7 @@ import "server-only";
 import type { Row } from "./judge.ts";
 
 /** 카페는 세 가지 허가로 나뉘어 등록된다. 하나라도 빠뜨리면 영업 중인 곳을 폐업으로 잘못 볼 수 있다. */
-const SERVICES = [["rest_cafes_v2", "휴게음식점"], ["general_restaurants_v2", "일반음식점"], ["bakeries", "제과점영업"]] as const;
+const SERVICES = [["rest_cafes_v2/info_v2", "휴게음식점"], ["general_restaurants_v2/info_v2", "일반음식점"], ["bakeries/info", "제과점영업"]] as const;
 const ROWS = 100;
 type Item = Record<string, string | null>;
 interface Body { response?: { header?: { resultCode?: string }; body?: { totalCount?: number | string; items?: { item?: Item | Item[] } | "" } } }
@@ -35,7 +35,7 @@ async function ask(path: string, label: string, field: string, value: string) {
   // 이 서비스는 연결이 가끔 끊겨 세 번까지 다시 부른다.
   for (let i = 0; i < 3; i++) {
     try {
-      const res = await fetch(`https://apis.data.go.kr/1741000/${path}/info?${q}`, { next: { revalidate: 86_400 }, signal: AbortSignal.timeout(8_000) });
+      const res = await fetch(`https://apis.data.go.kr/1741000/${path}?${q}`, { next: { revalidate: 86_400 }, signal: AbortSignal.timeout(8_000) });
       if (res.ok) return readRows((await res.json()) as Body, label);
       last = new Error(`인허가 조회 응답 ${res.status} (${label}): ${(await res.text()).replaceAll(key, "").match(/[A-Z_]{12,}/)?.[0] ?? "이유 없음"}`);
       if (res.status === 429 || res.status === 401 || res.status === 403) break;
