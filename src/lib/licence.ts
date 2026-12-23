@@ -37,7 +37,7 @@ async function ask(path: string, label: string, field: string, value: string) {
     try {
       const res = await fetch(`https://apis.data.go.kr/1741000/${path}/info?${q}`, { next: { revalidate: 86_400 }, signal: AbortSignal.timeout(8_000) });
       if (res.ok) return readRows((await res.json()) as Body, label);
-      last = new Error(`인허가 조회 응답 ${res.status} (${label}): ${(await res.text()).replaceAll(key, "").slice(0, 160)}`);
+      last = new Error(`인허가 조회 응답 ${res.status} (${label}): ${(await res.text()).replaceAll(key, "").match(/[A-Z_]{12,}/)?.[0] ?? "이유 없음"}`);
       if (res.status === 429 || res.status === 401 || res.status === 403) break;
     } catch (e) { last = e; }
     await new Promise((r) => setTimeout(r, 400 * (i + 1)));
@@ -48,7 +48,10 @@ async function ask(path: string, label: string, field: string, value: string) {
 
 /** 세 허가를 모두 찾는다. 결과가 100건을 넘어 잘리면 판정할 수 없으므로 null을 준다. */
 async function find(field: string, value: string): Promise<Row[] | null> {
-  const got = await Promise.all(SERVICES.map(([path, label]) => ask(path, label, field, value)));
+  const tried = await Promise.allSettled(SERVICES.map(([path, label]) => ask(path, label, field, value)));
+  const failed = tried.filter((t) => t.status === "rejected").map((t) => (t.reason as Error).message);
+  if (failed.length) throw new Error(failed.join(" / "));
+  const got = tried.flatMap((t) => (t.status === "fulfilled" ? [t.value] : []));
   return got.some((g) => g.total > g.rows.length) ? null : got.flatMap((g) => g.rows);
 }
 export const findByName = (name: string) => find("BPLC_NM", name);
