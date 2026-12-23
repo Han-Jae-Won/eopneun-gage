@@ -21,8 +21,14 @@ export function readRows(json: Body, service: string): { rows: Row[]; total: num
   return { rows, total: Number(json.response?.body?.totalCount ?? rows.length) };
 }
 
+/** 포털은 같은 키를 두 모양으로 준다. 주소용으로 바뀐 Encoding 키를 넣었으면 원래 모양으로 되돌린다. */
+export function readKey(raw = ""): string {
+  const key = raw.trim();
+  return key.includes("%") ? decodeURIComponent(key) : key;
+}
+
 async function ask(path: string, label: string, field: string, value: string) {
-  const key = process.env.DATAGOKR_KEY;
+  const key = readKey(process.env.DATAGOKR_KEY);
   if (!key) throw new Error("DATAGOKR_KEY가 없습니다.");
   const q = new URLSearchParams({ serviceKey: key, pageNo: "1", numOfRows: String(ROWS), returnType: "json", [`cond[${field}::LIKE]`]: value });
   let last: unknown;
@@ -31,7 +37,7 @@ async function ask(path: string, label: string, field: string, value: string) {
     try {
       const res = await fetch(`https://apis.data.go.kr/1741000/${path}/info?${q}`, { next: { revalidate: 86_400 }, signal: AbortSignal.timeout(8_000) });
       if (res.ok) return readRows((await res.json()) as Body, label);
-      last = new Error(`인허가 조회 응답 ${res.status}`);
+      last = new Error(`인허가 조회 응답 ${res.status} (${label}): ${(await res.text()).replaceAll(key, "").slice(0, 160)}`);
       if (res.status === 429 || res.status === 401 || res.status === 403) break;
     } catch (e) { last = e; }
     await new Promise((r) => setTimeout(r, 400 * (i + 1)));

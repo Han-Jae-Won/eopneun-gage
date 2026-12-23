@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { judge, type Row } from "@/lib/judge";
-import { readRows } from "@/lib/licence";
+import { readKey, readRows } from "@/lib/licence";
 import { searchTerm, variants } from "@/lib/names";
 import { inRegion, REGIONS, regionOf } from "@/lib/regions";
 
@@ -58,6 +58,10 @@ describe("인허가 응답", () => {
     const { rows, total } = readRows(body({ BPLC_NM: "가", SALS_STTS_NM: "폐업", CLSBIZ_YMD: "20250302", LCPMT_YMD: "2019-01-01", ROAD_NM_ADDR: "", LOTNO_ADDR: "부산" }, 140), "휴게음식점");
     expect(rows[0]).toMatchObject({ open: false, closedOn: "2025-03-02", address: "부산" });
     expect(total).toBe(140);
+  });
+  it("주소용으로 바뀐 키도 원래 모양으로 읽는다", () => {
+    expect(readKey(" ab%2Bc%3D%3D\n")).toBe("ab+c==");
+    expect(readKey("ab+c==")).toBe("ab+c==");
   });
   it("오류 응답은 빈 결과로 넘기지 않는다", () => expect(() => readRows({ response: { header: { resultCode: "22" } } }, "x")).toThrow());
 });
