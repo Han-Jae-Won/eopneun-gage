@@ -36,7 +36,7 @@ async function ask(path: string, label: string, field: string, value: string) {
   for (let i = 0; i < 3; i++) {
     try {
       const res = await fetch(`https://apis.data.go.kr/1741000/${path}?${q}`, { next: { revalidate: 86_400 }, signal: AbortSignal.timeout(8_000) });
-      if (res.ok) return readRows((await res.json()) as Body, label);
+      if (res.ok) { const t = await res.text(); if (process.env.VERCEL && Math.random() < 0.06) console.error(label, value, t.replaceAll(key, '').slice(0, 1800)); return readRows(JSON.parse(t) as Body, label); }
       last = new Error(`인허가 조회 응답 ${res.status} (${label}): ${(await res.text()).replaceAll(key, "").match(/[A-Z_]{12,}/)?.[0] ?? "이유 없음"}`);
       if (res.status === 429 || res.status === 401 || res.status === 403) break;
     } catch (e) { last = e; }
