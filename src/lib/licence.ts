@@ -2,7 +2,7 @@ import "server-only";
 import type { Row } from "./judge.ts";
 
 /** 카페는 세 가지 허가로 나뉘어 등록된다. 하나라도 빠뜨리면 영업 중인 곳을 폐업으로 잘못 볼 수 있다. */
-const SERVICES = [["rest_cafes", "휴게음식점"], ["general_restaurants", "일반음식점"], ["bakeries", "제과점영업"]] as const;
+const SERVICES = [["rest_cafes_v2", "휴게음식점"], ["general_restaurants_v2", "일반음식점"], ["bakeries", "제과점영업"]] as const;
 const ROWS = 100;
 type Item = Record<string, string | null>;
 interface Body { response?: { header?: { resultCode?: string }; body?: { totalCount?: number | string; items?: { item?: Item | Item[] } | "" } } }
