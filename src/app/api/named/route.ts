@@ -1,5 +1,6 @@
-import { cafesIn, WEEKS } from "@/lib/genrank";
+import { cafesIn } from "@/lib/genrank";
 import { regionOf } from "@/lib/regions";
+import { WEEKS } from "@/lib/weeks";
 
 /** GET /api/named?region=busan&week=2026-12-20: 이 지역 질문에 AI들이 말한 카페 이름과, 그 이름을 말한 AI */
 export async function GET(request: Request) {

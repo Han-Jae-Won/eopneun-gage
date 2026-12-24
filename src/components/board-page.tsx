@@ -19,7 +19,7 @@ export function BoardPage({ sido, query }: { sido: string | null; query: Query }
   const path = sido ? `/r/${sido}` : "";
   return (
     <>
-      <Game key={`${path}:${no}`} shops={board(shops, no, `${data.week}|${sido ?? "all"}`)} no={no} week={data.week} checkedOn={data.checkedOn}
+      <Game key={`${path}:${no}`} shops={board(shops, no, `${data.weeks[0]}|${sido ?? "all"}`)} no={no} weeks={data.weeks} checkedOn={data.checkedOn}
         place={sido ? sidoLabel(sido) : ""} path={path} challenge={one(query.n) ? readScore(one(query.c)) : null} total={{ checked: data.shops.length, closed: closedCount }} />
       {openSidos.length > 0 && (
         <nav aria-label="지역별 판" className="mt-6">

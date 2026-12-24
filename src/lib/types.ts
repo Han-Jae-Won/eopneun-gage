@@ -9,13 +9,15 @@ export interface Shop {
   slug: string;
   name: string;
   region: string;
-  /** 이번 측정 주에 이 가게를 말한 AI 이름 */
+  /** AI가 이 가게를 마지막으로 말한 측정 주 */
+  week: string;
+  /** 그 주에 이 가게를 말한 AI 이름 */
   ais: string[];
   answer: "open" | "closed";
   licence: Licence;
 }
 
-export interface Dataset { week: string; checkedOn: string; /** AI에 물은 지역 수 */ regions: number; asked: number; shops: Shop[] }
+export interface Dataset { /** 측정 주, 최근 주부터 */ weeks: string[]; checkedOn: string; /** AI에 물은 지역 수 */ regions: number; asked: number; shops: Shop[] }
 
 /** 지역 질문 하나에 AI들이 말한 카페 이름 */
 export interface Named { region: string; week: string; cafes: { id: string; slug: string; name: string; ais: string[] }[] }

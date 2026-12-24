@@ -4,12 +4,12 @@ import Link from "next/link";
 import { useEffect, useEffectEvent, useRef, useState, useSyncExternalStore } from "react";
 import { grade, SECONDS, type Pick } from "@/lib/board";
 import { read, save, serverPast, subscribe } from "@/lib/past";
-import { askedLink, date, NAME, placeOf, shopLink, sinceClosed } from "@/lib/text";
+import { askedLink, date, NAME, placeOf, shopLink, sinceClosed, span } from "@/lib/text";
 import type { Shop } from "@/lib/types";
 import { Shopfront } from "./shopfront";
 
 export interface GameProps {
-  shops: Shop[]; no: number; week: string; checkedOn: string;
+  shops: Shop[]; no: number; weeks: string[]; checkedOn: string;
   /** 판 이름과 주소. 전국 판은 "", 시도 판은 "/r/busan" */
   place: string; path: string;
   challenge: number | null;
@@ -77,7 +77,7 @@ export function Game(p: GameProps) {
           <p className={`font-sign text-2xl ${right ? "text-here" : "text-gone"}`}>{right ? "맞혔습니다." : shop.answer === "closed" ? "속았습니다. 없는 가게입니다." : "아깝습니다. 있는 가게입니다."}</p>
           <p className="mt-1 leading-7">
             {shop.answer === "closed"
-              ? <>폐업 신고 뒤 <strong>{sinceClosed(shop.licence.closedOn, p.week)}</strong>이 지났는데도 AI가 추천했습니다. ({shop.ais.join(", ")})</>
+              ? <>폐업 신고 뒤 <strong>{sinceClosed(shop.licence.closedOn, shop.week)}</strong>이 지났는데도 AI가 추천했습니다. ({shop.ais.join(", ")}, {date(shop.week)} 주)</>
               : <>{date(shop.licence.licensedOn)}에 허가를 받아 영업 중으로 적혀 있습니다.</>}
           </p>
           <p className="mt-1 text-sm leading-6 text-sub">인허가 기록: {shop.licence.name}, {shop.licence.address} ({shop.licence.service})</p>
@@ -107,11 +107,11 @@ function Ready(p: GameProps & { played?: number; onStart: () => void }) {
   );
 }
 
-function Mixed({ total, week, checkedOn }: GameProps) {
+function Mixed({ total, weeks, checkedOn }: GameProps) {
   return (
     <p className="mt-6 border-t border-line pt-4 text-sm leading-6 text-sub">
       폐업한 곳은 한 판에 3~5곳씩 일부러 섞었습니다. 실제로는 AI가 추천한 카페 중 기록을 확인한 {total.checked.toLocaleString()}곳에서 {total.closed}곳이 폐업 신고된 곳이었습니다.
-      {" "}AI 답변은 {date(week)} 주, 인허가 기록은 {date(checkedOn)}에 받은 파일 기준입니다. <Link href="/rules" className="text-ink underline underline-offset-4">어떻게 판정했나요?</Link>
+      {" "}AI 답변은 {span(weeks)}, 인허가 기록은 {date(checkedOn)}에 받은 파일 기준입니다. <Link href="/rules" className="text-ink underline underline-offset-4">어떻게 판정했나요?</Link>
     </p>
   );
 }
