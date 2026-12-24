@@ -31,3 +31,6 @@ body { background: var(--color-sky); color: var(--color-ink); font-family: var(-
 .awning { background: repeating-linear-gradient(90deg, var(--stripe) 0 22px, #fffdf6 22px 44px); clip-path: polygon(3% 0, 97% 0, 100% 100%, 0 100%); }
 
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: 1ms !important; animation-delay: 0ms !important; transition-duration: 1ms !important; } }
+
+/* 문제를 푸는 동안에는 아래의 다른 메뉴를 감춘다. */
+[data-playing] ~ * { display: none; }
