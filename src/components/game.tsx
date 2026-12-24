@@ -59,7 +59,7 @@ export function Game(p: GameProps) {
   const right = phase === "answer" && picks[at] === shop.answer;
   const secs = Math.ceil(left / 1000);
   return (
-    <div ref={top} className="scroll-mt-2 pt-1">
+    <div ref={top} data-playing className="scroll-mt-2 pt-1">
       <div className="flex items-end justify-between">
         <p className="font-semibold tabular-nums">{at + 1}번째 가게 <span className="text-sub">/ {p.shops.length}</span></p>
         <p className={`font-sign text-3xl leading-none tabular-nums ${secs <= 10 ? "text-gone" : ""}`} role="timer" aria-label={`남은 시간 ${secs}초`}>{secs}초</p>
