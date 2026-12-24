@@ -33,6 +33,8 @@ export function judge(name: string, region: Region, rows: Row[], week: string, n
 
   if (Math.max(0, ...names.map((n) => n.length)) < 3) return unknown("이름이 너무 짧음");
   const open = here.filter((r) => r.open && same(r));
+  // 한식은 일반음식점의 기본 업태라 영업 중인 카페에도 흔히 적혀 있다.
+  if (open.length === 1 && open[0].kind !== "한식" && NOT_CAFE.test(open[0].kind)) return unknown("카페가 아닌 업태로 허가받음");
   if (open.length === 1) return { answer: "open", licence: strip(open[0]) };
   if (open.length > 1) return unknown("같은 이름으로 영업 중인 곳이 여러 곳");
   if (here.some((r) => r.open && near(r))) return unknown("비슷한 이름으로 영업 중인 곳이 있음");

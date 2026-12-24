@@ -11,6 +11,10 @@ const call = (rows: Row[], near: Row[] = [], name = "구름 다방") => judge(na
 
 describe("폐업 판정", () => {
   it("같은 이름이 한 곳 영업 중이면 있어요", () => expect(call([row({}), shut()])).toBe("open"));
+  it("술집으로 허가받은 같은 이름은 카페로 보지 않는다", () => {
+    expect(call([row({ kind: "호프/통닭" })])).toBe("unknown");
+    expect(call([row({ kind: "한식" })])).toBe("open");
+  });
   it("폐업 기록만 있으면 없어요", () => expect(call([shut()])).toBe("closed"));
   it.each<[string, Row[], Row[]]>([
     ["기록이 없음", [], []],
