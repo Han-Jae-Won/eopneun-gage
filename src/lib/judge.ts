@@ -17,6 +17,9 @@ const shares = (a: string, b: string) => { const x = plain(a), y = plain(b); for
 /** 이보다 오래된 폐업은 이름만 같은 다른 가게일 수 있어 정답으로 쓰지 않는다. */
 export const CLOSED_SINCE = "2023-01-01";
 
+/** 축제나 장터에 며칠 낸 허가도 폐업으로 남는다. 본점은 영업 중일 수 있어, 이보다 짧게 영업한 기록은 쓰지 않는다. */
+const SHORT = 180;
+
 /** 이런 업태로 허가받은 곳은 이름이 같아도 AI가 말한 카페가 아닐 수 있다. */
 const NOT_CAFE = /호프|통닭|치킨|주점|정종|소주|한식|분식|중국|일식|횟집|탕류|식육|숯불|뷔페|김밥|냉면|복어|패스트푸드|외국음식|편의점/;
 
@@ -45,6 +48,7 @@ export function judge(name: string, region: Region, rows: Row[], week: string, n
   if (NOT_CAFE.test(last.kind)) return unknown("카페가 아닌 업태로 허가받음");
   if (last.closedOn < CLOSED_SINCE) return unknown("폐업한 지 오래돼 다른 가게일 수 있음");
   if (last.closedOn >= week) return unknown("AI가 답한 뒤에 폐업함");
+  if (!(days(last.closedOn, last.licensedOn) >= SHORT)) return unknown("행사 동안만 낸 허가일 수 있음");
   if (closed.length > 2) return unknown("같은 이름의 폐업 기록이 여러 건");
   if (isBranch(name)) return unknown("지점 이름이라 확실하지 않음");
   if (rows.some((r) => r.open && same(r))) return unknown("같은 이름이 다른 지역에서 영업 중이라 옮겼을 수 있음");
