@@ -1,4 +1,5 @@
 import list from "../data/regions.json" with { type: "json" };
+import councils from "../data/councils.json" with { type: "json" };
 import type { Region } from "./types.ts";
 
 export const REGIONS = list as Region[];
@@ -37,3 +38,11 @@ export function inRegion(address: string, region: Region): boolean {
   if (region.name) return region.name.split(" ").every((w, i) => words[i + 1] === w);
   return !rule.districts || rule.districts.includes(words[1]);
 }
+
+/** 인허가 자료의 자치단체 코드. 새 조회 서비스는 시군구 코드 없이는 결과를 주지 않는다. */
+const CODES = councils as Record<string, Record<string, string>>;
+export function councilsOf(region: Region): string[] {
+  const all = CODES[region.sido];
+  return region.name ? [all[region.name.split(" ")[0]]] : Object.values(all);
+}
+export const neighbourCouncils = (region: Region) => { const own = councilsOf(region); return Object.values(CODES[region.sido]).filter((c) => !own.includes(c)); };

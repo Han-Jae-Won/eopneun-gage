@@ -3,21 +3,24 @@ import { cafesIn, type Said } from "./genrank.ts";
 import { closedAt, judge } from "./judge.ts";
 import { findByAddress, findByName } from "./licence.ts";
 import { searchTerm } from "./names.ts";
+import { councilsOf, neighbourCouncils } from "./regions.ts";
 import type { Region, RegionCheck, Shop } from "./types.ts";
 
-const AT_ONCE = 5;
+const AT_ONCE = 8;
 
 async function checkOne(cafe: Said, region: Region, week: string): Promise<Shop | null> {
   const term = searchTerm(cafe.name);
   if (term.length < 2) return null;
-  const rows = await findByName(term);
+  const rows = await findByName(term, councilsOf(region));
   if (!rows) return null;
   let call = judge(cafe.name, region, rows, week);
   const address = closedAt(call);
   if (address) {
-    const neighbours = await findByAddress(address);
-    if (!neighbours) return null;
-    call = judge(cafe.name, region, rows, week, neighbours);
+    // 폐업 후보만 한 번 더 확인한다. 같은 시도의 다른 시군구로 옮겼는지, 같은 자리에 이름만 바꿔 다시 냈는지 본다.
+    const councils = councilsOf(region).filter((c) => rows.some((r) => r.council === c && r.address.startsWith(address)));
+    const [around, neighbours] = await Promise.all([findByName(term, neighbourCouncils(region)), findByAddress(address, councils)]);
+    if (!around || !neighbours) return null;
+    call = judge(cafe.name, region, [...rows, ...around], week, neighbours);
   }
   return call.answer === "unknown" ? null : { ...cafe, region: region.slug, answer: call.answer, licence: call.licence };
 }

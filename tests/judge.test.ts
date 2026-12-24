@@ -2,10 +2,10 @@ import { describe, expect, it } from "vitest";
 import { judge, type Row } from "@/lib/judge";
 import { readKey, readRows } from "@/lib/licence";
 import { searchTerm, variants } from "@/lib/names";
-import { inRegion, REGIONS, regionOf } from "@/lib/regions";
+import { councilsOf, inRegion, neighbourCouncils, REGIONS, regionOf } from "@/lib/regions";
 
 const busan = regionOf("busan")!, mapo = regionOf("seoul-mapo")!;
-const row = (x: Partial<Row>): Row => ({ name: "구름다방", address: "부산광역시 남구 시험로 1, 2층 (대연동)", licensedOn: "2019-01-01", closedOn: "", service: "휴게음식점", open: true, ...x });
+const row = (x: Partial<Row>): Row => ({ name: "구름다방", address: "부산광역시 남구 시험로 1, 2층 (대연동)", licensedOn: "2019-01-01", closedOn: "", service: "휴게음식점", kind: "커피숍", council: "3310000", open: true, ...x });
 const shut = (x: Partial<Row> = {}) => row({ open: false, closedOn: "2025-03-02", ...x });
 const call = (rows: Row[], near: Row[] = [], name = "구름 다방") => judge(name, busan, rows, "2026-12-20", near).answer;
 
@@ -19,6 +19,7 @@ describe("폐업 판정", () => {
     ["다른 지역에서 같은 이름이 영업 중", [shut(), row({ address: "대구광역시 중구 시험로 1" })], []],
     ["오래된 폐업", [shut({ closedOn: "2022-12-31" })], []],
     ["측정 뒤 폐업", [shut({ closedOn: "2026-12-21" })], []],
+    ["카페가 아닌 업태", [shut({ kind: "호프/통닭" })], []],
     ["폐업일이 없음", [shut({ closedOn: "" })], []],
     ["폐업 기록 여러 건", [shut(), shut({ closedOn: "2024-01-01" }), shut({ closedOn: "2023-05-01" })], []],
     ["같은 자리에 새 허가", [shut()], [row({ name: "노을식당", licensedOn: "2025-03-10" })]],
@@ -50,6 +51,15 @@ describe("이름과 지역", () => {
     expect(inRegion("전남광주통합특별시 목포시 시험로 1", regionOf("mokpo")!)).toBe(true);
     expect(REGIONS).toHaveLength(75);
   });
+});
+
+it("모든 지역에 자치단체 코드가 있다", () => {
+  for (const r of REGIONS) expect(councilsOf(r).length, r.label).toBeGreaterThan(0);
+  for (const r of REGIONS) for (const c of councilsOf(r)) expect(c, r.label).toMatch(/^\d{7}$/);
+  expect(councilsOf(mapo)).toEqual(["3130000"]);
+  expect(councilsOf(busan)).toHaveLength(16);
+  expect(neighbourCouncils(mapo)).toHaveLength(24);
+  expect(neighbourCouncils(busan)).toEqual([]);
 });
 
 describe("인허가 응답", () => {

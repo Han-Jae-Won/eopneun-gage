@@ -14,7 +14,7 @@ export function readRows(json: Body, service: string): { rows: Row[]; total: num
   const item = (json.response?.body?.items || {}).item ?? [];
   const items = Array.isArray(item) ? item : [item];
   const rows = items.map((x): Row => ({
-    name: x.BPLC_NM ?? "", address: x.ROAD_NM_ADDR || x.LOTNO_ADDR || "", service,
+    name: x.BPLC_NM ?? "", address: x.ROAD_NM_ADDR || x.LOTNO_ADDR || "", service, kind: x.BZSTAT_SE_NM ?? "", council: x.OPN_ATMY_GRP_CD ?? "",
     licensedOn: date(x.LCPMT_YMD), closedOn: date(x.CLSBIZ_YMD),
     open: /영업|정상|휴업/.test(x.SALS_STTS_NM ?? "") && !/폐업|취소|말소/.test(x.SALS_STTS_NM ?? ""),
   }));
@@ -27,10 +27,10 @@ export function readKey(raw = ""): string {
   return key.includes("%") ? decodeURIComponent(key) : key;
 }
 
-async function ask(path: string, label: string, field: string, value: string) {
+async function ask(path: string, label: string, council: string, field: string, value: string) {
   const key = readKey(process.env.DATAGOKR_KEY);
   if (!key) throw new Error("DATAGOKR_KEY가 없습니다.");
-  const q = new URLSearchParams({ serviceKey: key, pageNo: "1", numOfRows: String(ROWS), returnType: "json", [`cond[${field}::LIKE]`]: value });
+  const q = new URLSearchParams({ serviceKey: key, pageNo: "1", numOfRows: String(ROWS), returnType: "json", "cond[OPN_ATMY_GRP_CD::EQ]": council, [`cond[${field}::LIKE]`]: value });
   let last: unknown;
   // 이 서비스는 연결이 가끔 끊겨 세 번까지 다시 부른다.
   for (let i = 0; i < 3; i++) {
@@ -46,13 +46,23 @@ async function ask(path: string, label: string, field: string, value: string) {
   throw new Error(last instanceof Error && last.message.startsWith("인허가") ? last.message : "인허가 조회에 연결하지 못했습니다.");
 }
 
-/** 세 허가를 모두 찾는다. 결과가 100건을 넘어 잘리면 판정할 수 없으므로 null을 준다. */
-async function find(field: string, value: string): Promise<Row[] | null> {
-  const tried = await Promise.allSettled(SERVICES.map(([path, label]) => ask(path, label, field, value)));
-  const failed = tried.filter((t) => t.status === "rejected").map((t) => (t.reason as Error).message);
-  if (failed.length) throw new Error(failed.join(" / "));
+/** 한꺼번에 너무 많이 부르면 연결이 끊겨 동시에 부르는 수를 묶어 둔다. */
+const AT_ONCE = 16;
+let running = 0;
+const waiting: (() => void)[] = [];
+async function inTurn<T>(job: () => Promise<T>): Promise<T> {
+  if (running >= AT_ONCE) await new Promise<void>((go) => waiting.push(go));
+  else running++;
+  try { return await job(); } finally { const next = waiting.shift(); if (next) next(); else running--; }
+}
+
+/** 세 허가를 시군구마다 모두 찾는다. 결과가 100건을 넘어 잘리면 판정할 수 없으므로 null을 준다. */
+async function find(councils: string[], field: string, value: string): Promise<Row[] | null> {
+  const tried = await Promise.allSettled(councils.flatMap((c) => SERVICES.map(([path, label]) => inTurn(() => ask(path, label, c, field, value)))));
+  const failed = new Set(tried.filter((t) => t.status === "rejected").map((t) => (t.reason as Error).message));
+  if (failed.size) throw new Error([...failed].join(" / "));
   const got = tried.flatMap((t) => (t.status === "fulfilled" ? [t.value] : []));
   return got.some((g) => g.total > g.rows.length) ? null : got.flatMap((g) => g.rows);
 }
-export const findByName = (name: string) => find("BPLC_NM", name);
-export const findByAddress = (address: string) => find("ROAD_NM_ADDR", address);
+export const findByName = (name: string, councils: string[]) => find(councils, "BPLC_NM", name);
+export const findByAddress = (address: string, councils: string[]) => find(councils, "ROAD_NM_ADDR", address);

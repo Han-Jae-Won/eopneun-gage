@@ -1,7 +1,7 @@
 export interface Region { slug: string; sido: string; /** 시군구 이름. 시도 전체면 null */ name: string | null; label: string }
 
 /** 인허가 자료에 적힌 값 그대로 */
-export interface Licence { name: string; address: string; licensedOn: string; closedOn: string; service: string }
+export interface Licence { name: string; address: string; licensedOn: string; closedOn: string; service: string; /** 업태. 카페, 커피숍, 한식 등 */ kind: string }
 
 /** AI 답변에 나온 카페 한 곳과 인허가 대조 결과 */
 export interface Shop {

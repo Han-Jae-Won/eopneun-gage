@@ -15,7 +15,7 @@ SHOPS_FILE=tests/fixture.json npm run dev   # 지어낸 가게로 화면만 볼 
 ## 자료를 만드는 순서
 
 1. `/api/shops?region=busan`이 GenRank.com API `GET /api/v2/questions/places-cafes--{지역}/results`에서 AI가 말한 카페를 읽습니다.
-2. 공공데이터포털 인허가 조회서비스 세 가지(`rest_cafes_v2`, `general_restaurants_v2`, `bakeries`)에서 같은 이름과 지역의 기록을 찾습니다.
+2. 공공데이터포털 인허가 조회서비스 세 가지(`rest_cafes_v2`, `general_restaurants_v2`, `bakeries`)에서 같은 이름과 지역의 기록을 찾습니다. 새 조회 서비스는 시군구 코드가 있어야 답하므로 `src/data/councils.json`의 코드마다 나눠 묻습니다.
 3. `src/lib/judge.ts`가 영업, 폐업, 보류로 가릅니다. 조금이라도 다른 가게일 수 있으면 보류하고 문제로 내지 않습니다.
 4. `npm run shops -- https://배포주소`가 75개 지역 결과를 모아 `src/data/shops.json`에 저장합니다. 게임은 이 파일만 읽습니다.
 
