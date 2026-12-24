@@ -30,7 +30,7 @@ export default function Rules() {
       <ul className="mt-2 list-disc space-y-2 pl-5">{OUT.map((t) => <li key={t}>{t}</li>)}</ul>
       {n > 0 && <>
         <h2 className="mt-7 font-sign text-2xl">지금 자료</h2>
-        <p className="mt-2">AI 답변은 {date(data.week)} 주, 인허가 기록은 {date(data.checkedOn)} 기준입니다. AI가 말한 카페 {data.asked.toLocaleString()}곳 중 {n.toLocaleString()}곳의 기록을 확인했고, 그중 {closedCount}곳이 폐업 신고된 곳이었습니다.</p>
+        <p className="mt-2">AI 답변은 {date(data.week)} 주, 인허가 기록은 {date(data.checkedOn)} 기준입니다. {data.regions}개 지역에서 AI가 말한 카페 {data.asked.toLocaleString()}곳 중 {n.toLocaleString()}곳의 기록을 확인했고, 그중 {closedCount}곳이 폐업 신고된 곳이었습니다.</p>
       </>}
       <p className="mt-7 border-t border-line pt-4">신고가 늦어진 가게나 그 뒤에 다시 연 가게는 실제와 다를 수 있습니다. 찾아가기 전에는 가게에 직접 확인해 주세요.</p>
       <Link href="/" className="mt-5 flex min-h-14 items-center justify-center rounded-md bg-ink font-sign text-2xl text-white">게임으로 돌아가기</Link>

@@ -1,6 +1,8 @@
 import "server-only";
 
 export const CATEGORY = "places-cafes";
+/** 문제에 쓰는 측정 주. 인허가 조회 한도 때문에 대조에 며칠이 걸려, 그 사이 새 측정이 섞이지 않게 고정한다. */
+export const WEEK = "2026-12-20";
 interface Result {
   week_start: string;
   models: { model_id: string; name: string }[];
@@ -8,12 +10,12 @@ interface Result {
 }
 export interface Said { id: string; slug: string; name: string; ais: string[] }
 
-/** 지역 질문 하나에 AI들이 말한 카페. 하루에 한 번만 다시 부른다. */
+/** 지역 질문 하나에 AI들이 말한 카페. 같은 주의 답은 바뀌지 않아 오래 저장한다. */
 export async function cafesIn(region: string): Promise<{ week: string; cafes: Said[] }> {
   const key = process.env.GENRANK_API_KEY;
   if (!key) throw new Error("GENRANK_API_KEY가 없습니다.");
-  const res = await fetch(`https://www.genrank.com/api/v2/questions/${CATEGORY}--${region}/results?language=ko`, {
-    headers: { Authorization: `Bearer ${key}` }, next: { revalidate: 86_400 }, signal: AbortSignal.timeout(15_000),
+  const res = await fetch(`https://www.genrank.com/api/v2/questions/${CATEGORY}--${region}/results?language=ko&week=${WEEK}`, {
+    headers: { Authorization: `Bearer ${key}` }, next: { revalidate: 14 * 86_400 }, signal: AbortSignal.timeout(15_000),
   });
   if (!res.ok) throw new Error(`GenRank 응답 ${res.status}`);
   return readCafes((await res.json()) as Result);

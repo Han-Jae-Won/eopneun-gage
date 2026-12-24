@@ -18,7 +18,8 @@
     "address": "부산광역시 시험구 시험로 1, 1층",
     "licensedOn": "2019-04-01",
     "closedOn": "2025-01-11",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -37,7 +38,8 @@
     "address": "제주특별자치도 시험시 시험로 2, 1층",
     "licensedOn": "2019-04-02",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -57,7 +59,8 @@
     "address": "서울특별시 마포구 시험로 3, 1층",
     "licensedOn": "2019-04-03",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -77,7 +80,8 @@
     "address": "대전광역시 시험구 시험로 4, 1층",
     "licensedOn": "2019-04-04",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -94,7 +98,8 @@
     "address": "강원특별자치도 강릉시 시험로 5, 1층",
     "licensedOn": "2019-04-05",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -114,7 +119,8 @@
     "address": "경기도 수원시 시험로 6, 1층",
     "licensedOn": "2019-04-06",
     "closedOn": "2025-06-11",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -131,7 +137,8 @@
     "address": "부산광역시 시험구 시험로 7, 1층",
     "licensedOn": "2019-04-07",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -148,7 +155,8 @@
     "address": "제주특별자치도 시험시 시험로 8, 1층",
     "licensedOn": "2019-04-08",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -165,7 +173,8 @@
     "address": "서울특별시 마포구 시험로 9, 1층",
     "licensedOn": "2019-04-09",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -183,7 +192,8 @@
     "address": "대전광역시 시험구 시험로 10, 1층",
     "licensedOn": "2019-04-01",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -201,7 +211,8 @@
     "address": "강원특별자치도 강릉시 시험로 11, 1층",
     "licensedOn": "2019-04-02",
     "closedOn": "2025-02-11",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -219,7 +230,8 @@
     "address": "경기도 수원시 시험로 12, 1층",
     "licensedOn": "2019-04-03",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -237,7 +249,8 @@
     "address": "부산광역시 시험구 시험로 13, 1층",
     "licensedOn": "2019-04-04",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -254,7 +267,8 @@
     "address": "제주특별자치도 시험시 시험로 14, 1층",
     "licensedOn": "2019-04-05",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -271,7 +285,8 @@
     "address": "서울특별시 마포구 시험로 15, 1층",
     "licensedOn": "2019-04-06",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -290,7 +305,8 @@
     "address": "대전광역시 시험구 시험로 16, 1층",
     "licensedOn": "2019-04-07",
     "closedOn": "2025-07-11",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -308,7 +324,8 @@
     "address": "강원특별자치도 강릉시 시험로 17, 1층",
     "licensedOn": "2019-04-08",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -328,7 +345,8 @@
     "address": "경기도 수원시 시험로 18, 1층",
     "licensedOn": "2019-04-09",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -346,7 +364,8 @@
     "address": "부산광역시 시험구 시험로 19, 1층",
     "licensedOn": "2019-04-01",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -366,7 +385,8 @@
     "address": "제주특별자치도 시험시 시험로 20, 1층",
     "licensedOn": "2019-04-02",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -385,7 +405,8 @@
     "address": "서울특별시 마포구 시험로 21, 1층",
     "licensedOn": "2019-04-03",
     "closedOn": "2025-03-11",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -403,7 +424,8 @@
     "address": "대전광역시 시험구 시험로 22, 1층",
     "licensedOn": "2019-04-04",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -422,7 +444,8 @@
     "address": "강원특별자치도 강릉시 시험로 23, 1층",
     "licensedOn": "2019-04-05",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -439,7 +462,8 @@
     "address": "경기도 수원시 시험로 24, 1층",
     "licensedOn": "2019-04-06",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -459,7 +483,8 @@
     "address": "부산광역시 시험구 시험로 25, 1층",
     "licensedOn": "2019-04-07",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -477,7 +502,8 @@
     "address": "제주특별자치도 시험시 시험로 26, 1층",
     "licensedOn": "2019-04-08",
     "closedOn": "2025-08-11",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -495,7 +521,8 @@
     "address": "서울특별시 마포구 시험로 27, 1층",
     "licensedOn": "2019-04-09",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -514,7 +541,8 @@
     "address": "대전광역시 시험구 시험로 28, 1층",
     "licensedOn": "2019-04-01",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -533,7 +561,8 @@
     "address": "강원특별자치도 강릉시 시험로 29, 1층",
     "licensedOn": "2019-04-02",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -553,7 +582,8 @@
     "address": "경기도 수원시 시험로 30, 1층",
     "licensedOn": "2019-04-03",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -571,7 +601,8 @@
     "address": "부산광역시 시험구 시험로 31, 1층",
     "licensedOn": "2019-04-04",
     "closedOn": "2025-04-11",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -591,7 +622,8 @@
     "address": "제주특별자치도 시험시 시험로 32, 1층",
     "licensedOn": "2019-04-05",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -611,7 +643,8 @@
     "address": "서울특별시 마포구 시험로 33, 1층",
     "licensedOn": "2019-04-06",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -628,7 +661,8 @@
     "address": "대전광역시 시험구 시험로 34, 1층",
     "licensedOn": "2019-04-07",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -647,7 +681,8 @@
     "address": "강원특별자치도 강릉시 시험로 35, 1층",
     "licensedOn": "2019-04-08",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -665,7 +700,8 @@
     "address": "경기도 수원시 시험로 36, 1층",
     "licensedOn": "2019-04-09",
     "closedOn": "2025-09-11",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -683,7 +719,8 @@
     "address": "부산광역시 시험구 시험로 37, 1층",
     "licensedOn": "2019-04-01",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -702,7 +739,8 @@
     "address": "제주특별자치도 시험시 시험로 38, 1층",
     "licensedOn": "2019-04-02",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -719,7 +757,8 @@
     "address": "서울특별시 마포구 시험로 39, 1층",
     "licensedOn": "2019-04-03",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -736,7 +775,8 @@
     "address": "대전광역시 시험구 시험로 40, 1층",
     "licensedOn": "2019-04-04",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -754,7 +794,8 @@
     "address": "강원특별자치도 강릉시 시험로 41, 1층",
     "licensedOn": "2019-04-05",
     "closedOn": "2025-05-11",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -772,7 +813,8 @@
     "address": "경기도 수원시 시험로 42, 1층",
     "licensedOn": "2019-04-06",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -789,7 +831,8 @@
     "address": "부산광역시 시험구 시험로 43, 1층",
     "licensedOn": "2019-04-07",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -807,7 +850,8 @@
     "address": "제주특별자치도 시험시 시험로 44, 1층",
     "licensedOn": "2019-04-08",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -825,7 +869,8 @@
     "address": "서울특별시 마포구 시험로 45, 1층",
     "licensedOn": "2019-04-09",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -844,7 +889,8 @@
     "address": "대전광역시 시험구 시험로 46, 1층",
     "licensedOn": "2019-04-01",
     "closedOn": "2025-01-11",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -864,7 +910,8 @@
     "address": "강원특별자치도 강릉시 시험로 47, 1층",
     "licensedOn": "2019-04-02",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -883,7 +930,8 @@
     "address": "경기도 수원시 시험로 48, 1층",
     "licensedOn": "2019-04-03",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -900,7 +948,8 @@
     "address": "부산광역시 시험구 시험로 49, 1층",
     "licensedOn": "2019-04-04",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -918,7 +967,8 @@
     "address": "제주특별자치도 시험시 시험로 50, 1층",
     "licensedOn": "2019-04-05",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -935,7 +985,8 @@
     "address": "서울특별시 마포구 시험로 51, 1층",
     "licensedOn": "2019-04-06",
     "closedOn": "2025-06-11",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -952,7 +1003,8 @@
     "address": "대전광역시 시험구 시험로 52, 1층",
     "licensedOn": "2019-04-07",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -970,7 +1022,8 @@
     "address": "강원특별자치도 강릉시 시험로 53, 1층",
     "licensedOn": "2019-04-08",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -990,7 +1043,8 @@
     "address": "경기도 수원시 시험로 54, 1층",
     "licensedOn": "2019-04-09",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -1008,7 +1062,8 @@
     "address": "부산광역시 시험구 시험로 55, 1층",
     "licensedOn": "2019-04-01",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -1028,7 +1083,8 @@
     "address": "제주특별자치도 시험시 시험로 56, 1층",
     "licensedOn": "2019-04-02",
     "closedOn": "2025-02-11",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -1047,7 +1103,8 @@
     "address": "서울특별시 마포구 시험로 57, 1층",
     "licensedOn": "2019-04-03",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -1066,7 +1123,8 @@
     "address": "대전광역시 시험구 시험로 58, 1층",
     "licensedOn": "2019-04-04",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -1085,7 +1143,8 @@
     "address": "강원특별자치도 강릉시 시험로 59, 1층",
     "licensedOn": "2019-04-05",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -1104,7 +1163,8 @@
     "address": "경기도 수원시 시험로 60, 1층",
     "licensedOn": "2019-04-06",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -1123,7 +1183,8 @@
     "address": "부산광역시 시험구 시험로 61, 1층",
     "licensedOn": "2019-04-07",
     "closedOn": "2025-07-11",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -1141,7 +1202,8 @@
     "address": "제주특별자치도 시험시 시험로 62, 1층",
     "licensedOn": "2019-04-08",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -1159,7 +1221,8 @@
     "address": "서울특별시 마포구 시험로 63, 1층",
     "licensedOn": "2019-04-09",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -1176,7 +1239,8 @@
     "address": "대전광역시 시험구 시험로 64, 1층",
     "licensedOn": "2019-04-01",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -1194,7 +1258,8 @@
     "address": "강원특별자치도 강릉시 시험로 65, 1층",
     "licensedOn": "2019-04-02",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -1212,7 +1277,8 @@
     "address": "경기도 수원시 시험로 66, 1층",
     "licensedOn": "2019-04-03",
     "closedOn": "2025-03-11",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -1230,7 +1296,8 @@
     "address": "부산광역시 시험구 시험로 67, 1층",
     "licensedOn": "2019-04-04",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -1250,7 +1317,8 @@
     "address": "제주특별자치도 시험시 시험로 68, 1층",
     "licensedOn": "2019-04-05",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -1269,7 +1337,8 @@
     "address": "서울특별시 마포구 시험로 69, 1층",
     "licensedOn": "2019-04-06",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -1286,7 +1355,8 @@
     "address": "대전광역시 시험구 시험로 70, 1층",
     "licensedOn": "2019-04-07",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -1304,7 +1374,8 @@
     "address": "강원특별자치도 강릉시 시험로 71, 1층",
     "licensedOn": "2019-04-08",
     "closedOn": "2025-08-11",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -1322,7 +1393,8 @@
     "address": "경기도 수원시 시험로 72, 1층",
     "licensedOn": "2019-04-09",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -1340,7 +1412,8 @@
     "address": "부산광역시 시험구 시험로 73, 1층",
     "licensedOn": "2019-04-01",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -1360,7 +1433,8 @@
     "address": "제주특별자치도 시험시 시험로 74, 1층",
     "licensedOn": "2019-04-02",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -1378,7 +1452,8 @@
     "address": "서울특별시 마포구 시험로 75, 1층",
     "licensedOn": "2019-04-03",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -1395,7 +1470,8 @@
     "address": "대전광역시 시험구 시험로 76, 1층",
     "licensedOn": "2019-04-04",
     "closedOn": "2025-04-11",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -1413,7 +1489,8 @@
     "address": "강원특별자치도 강릉시 시험로 77, 1층",
     "licensedOn": "2019-04-05",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -1431,7 +1508,8 @@
     "address": "경기도 수원시 시험로 78, 1층",
     "licensedOn": "2019-04-06",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -1450,7 +1528,8 @@
     "address": "부산광역시 시험구 시험로 79, 1층",
     "licensedOn": "2019-04-07",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -1467,7 +1546,8 @@
     "address": "제주특별자치도 시험시 시험로 80, 1층",
     "licensedOn": "2019-04-08",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -1485,7 +1565,8 @@
     "address": "서울특별시 마포구 시험로 81, 1층",
     "licensedOn": "2019-04-09",
     "closedOn": "2025-09-11",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -1503,7 +1584,8 @@
     "address": "대전광역시 시험구 시험로 82, 1층",
     "licensedOn": "2019-04-01",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -1520,7 +1602,8 @@
     "address": "강원특별자치도 강릉시 시험로 83, 1층",
     "licensedOn": "2019-04-02",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -1537,7 +1620,8 @@
     "address": "경기도 수원시 시험로 84, 1층",
     "licensedOn": "2019-04-03",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -1554,7 +1638,8 @@
     "address": "부산광역시 시험구 시험로 85, 1층",
     "licensedOn": "2019-04-04",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -1572,7 +1657,8 @@
     "address": "제주특별자치도 시험시 시험로 86, 1층",
     "licensedOn": "2019-04-05",
     "closedOn": "2025-05-11",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -1589,7 +1675,8 @@
     "address": "서울특별시 마포구 시험로 87, 1층",
     "licensedOn": "2019-04-06",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -1609,7 +1696,8 @@
     "address": "대전광역시 시험구 시험로 88, 1층",
     "licensedOn": "2019-04-07",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -1626,7 +1714,8 @@
     "address": "강원특별자치도 강릉시 시험로 89, 1층",
     "licensedOn": "2019-04-08",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   },
   {
@@ -1645,8 +1734,10 @@
     "address": "경기도 수원시 시험로 90, 1층",
     "licensedOn": "2019-04-09",
     "closedOn": "",
-    "service": "휴게음식점"
+    "service": "휴게음식점",
+    "kind": "커피숍"
    }
   }
- ]
+ ],
+ "regions": 6
 }

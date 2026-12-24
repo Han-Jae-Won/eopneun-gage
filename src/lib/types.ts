@@ -18,4 +18,4 @@ export interface Shop {
 /** 지역 하나를 대조한 결과. asked는 AI가 말한 이름 수, waiting은 조회 한도 때문에 폐업 확인을 못 마친 곳이다. */
 export interface RegionCheck { region: string; week: string; asked: number; waiting: number; shops: Shop[] }
 
-export interface Dataset { week: string; checkedOn: string; asked: number; shops: Shop[] }
+export interface Dataset { week: string; checkedOn: string; /** 대조를 끝낸 지역 수 */ regions: number; asked: number; shops: Shop[] }

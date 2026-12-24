@@ -46,3 +46,5 @@ export function councilsOf(region: Region): string[] {
   return region.name ? [all[region.name.split(" ")[0]]] : Object.values(all);
 }
 export const neighbourCouncils = (region: Region) => { const own = councilsOf(region); return Object.values(CODES[region.sido]).filter((c) => !own.includes(c)); };
+/** 문제를 모으는 지역. 광역시 전체 질문은 구마다 따로 조회해야 해서 하루 한도를 많이 써, 구 단위 질문으로 대신한다. */
+export const COLLECTED = REGIONS.filter((r) => councilsOf(r).length <= 2);
