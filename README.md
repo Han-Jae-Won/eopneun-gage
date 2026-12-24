@@ -7,7 +7,7 @@
 
 ![첫 화면, 문제, 폐업한 가게의 정답, 결과](docs/screens.png)
 
-AI 답변은 2026년 11월 1일 주부터 12월 20일 주까지, 인허가 기록은 12월 24일에 받은 전국 파일입니다. Microsoft Copilot과 Google AI Mode의 답변은 11월 29일 주까지만 있습니다.
+AI 답변은 2026년 11월 1일 주부터 12월 20일 주까지, 인허가 기록은 12월 24일에 받은 전국 파일입니다. Microsoft Copilot과 Google AI Mode의 답변은 11월 29일 주까지만, Gemini 3.5 Flash-Lite의 답변은 11월 15일 주부터만 있습니다.
 
 ## 휴대폰에서 잰 값
 
