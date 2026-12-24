@@ -6,7 +6,7 @@ import "@fontsource/do-hyeon/400.css";
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "./globals.css";
 
-const description = "AI가 추천한 카페 10곳 가운데 폐업 신고된 곳을 60초 안에 골라내는 게임입니다. 정답은 정부 인허가 기록으로 확인합니다.";
+const description = "내일 만날 카페를 AI에게 물어본 사람이 약속 전날 밤에 하는 60초 게임입니다. 폐업한 곳을 골라내고, 정부 인허가 기록에 영업 중인 카페로 약속을 잡아 친구에게 보냅니다.";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: { default: `${NAME}: AI가 추천한 카페, 아직 있을까요?`, template: `%s | ${NAME}` },

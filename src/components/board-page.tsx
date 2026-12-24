@@ -5,6 +5,9 @@ import { sidoLabel } from "@/lib/regions";
 import { ByAi } from "./by-ai";
 import { Game } from "./game";
 import { Local } from "./local";
+import { MyMeets } from "./meet";
+import { Proof } from "./proof";
+import { Towns } from "./towns";
 
 type Query = Record<string, string | string[] | undefined>;
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
@@ -22,18 +25,20 @@ export function BoardPage({ sido, query }: { sido: string | null; query: Query }
   const shops = board(play.shops, no, `${data.weeks[0]}|${play.seed}`);
   return (
     <>
+      <MyMeets />
       <Game key={`${path}:${no}`} shops={shops} no={no} sido={sido} place={play.place} path={path}
         challenge={one(query.n) ? readScore(one(query.c)) : null} total={{ checked: data.shops.length, closed: closedCount }} />
+      <Towns sido={sido} />
       {sido && <Local sido={sido} place={play.place} hidden={shops} />}
       <nav aria-label="지역별 판" className="mt-9">
-        <h2 className="font-sign text-2xl">아는 동네로 하기</h2>
+        <h2 className="font-sign text-2xl">다른 지역으로 게임하기</h2>
         <ul className="mt-2 flex flex-wrap gap-2">
           {[null, ...openSidos].filter((s) => s !== sido).map((s) => (
             <li key={s ?? "all"}><Link href={s ? `/r/${s}` : "/"} className="inline-flex min-h-11 min-w-14 items-center justify-center rounded-md border-2 border-ink bg-paper px-3 font-semibold">{s ? sidoLabel(s) : "전국"}</Link></li>
           ))}
         </ul>
       </nav>
-      {!sido && <ByAi />}
+      {!sido && <><Proof /><ByAi /></>}
     </>
   );
 }

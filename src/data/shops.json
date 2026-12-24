@@ -948,8 +948,8 @@
    }
   },
   {
-   "id": "80cfc148-177f-4555-bc51-a208611c1aab",
-   "slug": "더빌리지샵-busan",
+   "id": "ca50d8f4-3236-479a-b38e-aac3a4fffc5b",
+   "slug": "더빌리지샵-busan-seomyeon",
    "name": "더빌리지샵",
    "ais": [
     "Naver AI Tab"
@@ -967,8 +967,8 @@
    }
   },
   {
-   "id": "ad5ebcbf-f03e-4000-aaa1-3d62aecd0c45",
-   "slug": "데이오프데이-busan",
+   "id": "2371444f-a09b-4140-9019-da9f376519a8",
+   "slug": "데이오프데이-busan-seomyeon",
    "name": "데이오프데이",
    "ais": [
     "Naver AI Tab",
@@ -2193,9 +2193,9 @@
    }
   },
   {
-   "id": "5fa5f13f-c272-4864-ba5a-f6eb2ae1213e",
-   "slug": "트리브링-tribring-cheongju",
-   "name": "트리브링 (Tribring)",
+   "id": "4bd98873-1eaa-49ac-b252-638c62e3f4fa",
+   "slug": "트리브링-cheongju",
+   "name": "트리브링",
    "ais": [
     "Claude Haiku 5.5",
     "Naver AI Briefing",
@@ -2330,9 +2330,9 @@
    }
   },
   {
-   "id": "d5e9ccd0-998a-4e5d-9eeb-1cbf973771b9",
-   "slug": "에클로그-cheongju",
-   "name": "에클로그",
+   "id": "3189ac77-02d4-401c-9f7a-d3d8c698d5e2",
+   "slug": "에클로그-eclogue-cheongju",
+   "name": "에클로그 (Eclogue)",
    "ais": [
     "Gemini 3.5 Flash-Lite",
     "Google AI Overviews"
@@ -2714,9 +2714,9 @@
    }
   },
   {
-   "id": "e791b6dc-ac03-4ccd-8874-6fe7ab3370db",
-   "slug": "어스17-chuncheon",
-   "name": "어스17",
+   "id": "3c4ee742-6b3f-4ed3-a307-bc83704a8a7b",
+   "slug": "어스17-earth-17-chuncheon",
+   "name": "어스17 (Earth 17)",
    "ais": [
     "Gemini 3.5 Flash-Lite",
     "GPT-6 Luna",
@@ -3735,8 +3735,8 @@
    }
   },
   {
-   "id": "c41f00f8-477f-4fda-8321-3ff19f66e5af",
-   "slug": "프랭크커핀바-대전둔산점-daejeon",
+   "id": "b54f5f51-44c7-4255-a9d8-8ec4d56216cd",
+   "slug": "프랭크커핀바-대전둔산점-daejeon-dunsan",
    "name": "프랭크커핀바 대전둔산점",
    "ais": [
     "Claude Haiku 5.5",
@@ -3757,8 +3757,8 @@
    }
   },
   {
-   "id": "709819c4-c4a0-45f2-b934-ac8833e5b028",
-   "slug": "리셉션-daejeon",
+   "id": "85bc3998-f9f4-4179-ab56-0a7761a0fde8",
+   "slug": "리셉션-daejeon-dunsan",
    "name": "리셉션",
    "ais": [
     "Claude Haiku 5.5",
@@ -3797,9 +3797,9 @@
    }
   },
   {
-   "id": "24426a60-c17f-45f9-a5d4-0e00de1acf50",
-   "slug": "티켓부스-place-daejeon",
-   "name": "티켓부스 (장소)",
+   "id": "169efa16-74ae-4624-93f5-ce051cb980b4",
+   "slug": "티켓부스-daejeon-dunsan",
+   "name": "티켓부스",
    "ais": [
     "Gemini 3.5 Flash-Lite",
     "Claude Haiku 5.5"
@@ -4028,8 +4028,8 @@
    }
   },
   {
-   "id": "f95271ff-536f-48d4-b324-7f8a73321cc6",
-   "slug": "희나리-daejeon",
+   "id": "873101a6-3869-4165-a6eb-af1c8d419b7e",
+   "slug": "희나리-daejeon-dunsan",
    "name": "희나리",
    "ais": [
     "Naver AI Briefing"
@@ -5791,9 +5791,9 @@
    }
   },
   {
-   "id": "54e3dea5-76e6-47c2-90a5-9e8a03240ad0",
-   "slug": "레이드-gg-bundang",
-   "name": "레이드",
+   "id": "6d2eacc7-e4f8-4e19-9566-f034b248ddba",
+   "slug": "레이드-raid-gg-bundang",
+   "name": "레이드 (Raid)",
    "ais": [
     "Gemini 3.5 Flash-Lite",
     "GPT-6 Luna",
@@ -7526,9 +7526,9 @@
    }
   },
   {
-   "id": "de4d0c38-35cf-4791-8cd0-9c9ebab5db84",
-   "slug": "브리치-brich-gg-gwangmyeong",
-   "name": "브리치(BRICH)",
+   "id": "4024f5f8-0d61-422c-b1ec-13e4118fd157",
+   "slug": "브리치-gg-gwangmyeong",
+   "name": "브리치",
    "ais": [
     "Naver AI Tab",
     "Naver AI Briefing"
@@ -11377,8 +11377,8 @@
    }
   },
   {
-   "id": "959cd39d-b205-4553-989b-b34dc87639a3",
-   "slug": "레드온-gwangju",
+   "id": "a1e04e93-0168-4e71-8728-7e4bb894c62a",
+   "slug": "레드온-gwangju-sangmu",
    "name": "레드온",
    "ais": [
     "Naver AI Tab"
@@ -12165,9 +12165,9 @@
    }
   },
   {
-   "id": "acc5b864-ae17-4b5b-a407-5b7589f4b8c2",
-   "slug": "카페소삼-부평-incheon-bupyeong",
-   "name": "카페소삼 (부평)",
+   "id": "2b5ae0b1-648e-4c2c-9cb9-1cebdd3a97af",
+   "slug": "카페-소삼-incheon-bupyeong",
+   "name": "카페 소삼",
    "ais": [
     "Claude Haiku 5.5",
     "Google AI Overviews"
@@ -12244,8 +12244,8 @@
    }
   },
   {
-   "id": "e425d88a-bd34-4be2-84d1-e8a9d1b6a6f8",
-   "slug": "카페르고-incheon",
+   "id": "c179aa2f-8440-4d91-ba84-ed47300521f1",
+   "slug": "카페르고-incheon-bupyeong",
    "name": "카페르고",
    "ais": [
     "Claude Haiku 5.5",
@@ -12322,8 +12322,8 @@
    }
   },
   {
-   "id": "3463e7b5-5fc2-4701-acde-4cc9d6e20503",
-   "slug": "브라운캣-incheon",
+   "id": "99a51521-2b38-4f55-a351-bd9ed50449e0",
+   "slug": "브라운캣-incheon-bupyeong",
    "name": "브라운캣",
    "ais": [
     "Naver AI Tab"
@@ -12417,8 +12417,8 @@
    }
   },
   {
-   "id": "e0ffd85f-6374-4e38-ad2e-4e804396e9dd",
-   "slug": "포레스트아웃팅스-송도점-incheon",
+   "id": "bc65ac1d-ae64-41f6-bf52-9af73d6b0fb2",
+   "slug": "포레스트아웃팅스-송도점-incheon-songdo",
    "name": "포레스트아웃팅스 송도점",
    "ais": [
     "Claude Haiku 5.5",
@@ -12457,9 +12457,9 @@
    }
   },
   {
-   "id": "ba5fd8b6-cfd0-4013-8c5a-47f7b45d5235",
-   "slug": "기노스코-incheon",
-   "name": "기노스코",
+   "id": "2ced4753-e3bf-48a7-be7e-6a23f2052757",
+   "slug": "기노스코-kinosko-incheon-songdo",
+   "name": "기노스코 (Kinosko)",
    "ais": [
     "Gemini 3.5 Flash-Lite",
     "Naver AI Briefing"
@@ -12574,8 +12574,8 @@
    }
   },
   {
-   "id": "8f31db8f-ab00-4c49-b803-306872d52932",
-   "slug": "안스베이커리-송도점-incheon",
+   "id": "d131fab9-6499-4cda-af5d-fcad6a8a6dac",
+   "slug": "안스베이커리-송도점-incheon-songdo",
    "name": "안스베이커리 송도점",
    "ais": [
     "Naver AI Tab"
@@ -12612,8 +12612,8 @@
    }
   },
   {
-   "id": "25cab6a0-48a0-4a48-a991-84292189fe7a",
-   "slug": "어글리무드-incheon",
+   "id": "5221c916-3dfb-4246-8e64-952dacb0705d",
+   "slug": "어글리무드-incheon-songdo",
    "name": "어글리무드",
    "ais": [
     "Naver AI Tab"
@@ -21347,9 +21347,9 @@
    }
   },
   {
-   "id": "3b0c66c6-6822-47ff-a37c-b850499a8737",
-   "slug": "리브레리-librairie-seoul-yeongdeungpo",
-   "name": "리브레리 (Librairie)",
+   "id": "19c3b6a3-bfd9-4780-af24-68b2fa5cd06c",
+   "slug": "리브레리-seoul-yeongdeungpo",
+   "name": "리브레리",
    "ais": [
     "Claude Haiku 5.5",
     "Google AI Overviews"
@@ -47784,8 +47784,8 @@
    }
   },
   {
-   "id": "e31245a5-5101-4ec6-ac90-ab55c936bed7",
-   "slug": "팥티오-부평점-incheon",
+   "id": "713eabf6-f131-4915-8cb5-0f30b3e00aa6",
+   "slug": "팥티오-부평점-incheon-bupyeong",
    "name": "팥티오 부평점",
    "ais": [
     "Naver AI Briefing",

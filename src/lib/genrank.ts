@@ -8,12 +8,12 @@ interface Result {
 }
 export interface Said { id: string; slug: string; name: string; ais: string[] }
 
-/** 지역 질문 하나에 AI들이 말한 카페. 같은 주의 답은 바뀌지 않아 오래 저장한다. */
-export async function cafesIn(region: string, week: string): Promise<{ week: string; cafes: Said[] }> {
+/** 지역 질문 하나에 AI들이 말한 카페. 지난 주의 답은 바뀌지 않아 오래 저장하고, 주를 적지 않으면 가장 새 주를 하루에 한 번 다시 읽는다. */
+export async function cafesIn(region: string, week?: string): Promise<{ week: string; cafes: Said[] }> {
   const key = process.env.GENRANK_API_KEY;
   if (!key) throw new Error("GENRANK_API_KEY가 없습니다.");
-  const res = await fetch(`https://www.genrank.com/api/v2/questions/${CATEGORY}--${region}/results?language=ko&week=${week}`, {
-    headers: { Authorization: `Bearer ${key}` }, next: { revalidate: 14 * 86_400 }, signal: AbortSignal.timeout(15_000),
+  const res = await fetch(`https://www.genrank.com/api/v2/questions/${CATEGORY}--${region}/results?language=ko${week ? `&week=${week}` : ""}`, {
+    headers: { Authorization: `Bearer ${key}` }, next: { revalidate: week ? 14 * 86_400 : 86_400 }, signal: AbortSignal.timeout(week ? 15_000 : 6_000),
   });
   if (!res.ok) throw new Error(`GenRank 응답 ${res.status}`);
   return readCafes((await res.json()) as Result);

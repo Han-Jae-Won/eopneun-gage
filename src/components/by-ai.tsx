@@ -1,4 +1,5 @@
 import { data } from "@/lib/data";
+import { categoryLink } from "@/lib/text";
 
 /** AI마다 폐업 신고된 카페를 몇 곳 추천했는지. 막대는 비율, 숫자는 실제 가게 수다. */
 export function ByAi() {
@@ -10,11 +11,12 @@ export function ByAi() {
       <ul className="mt-3 border-t-2 border-ink">
         {data.ais.map((a) => (
           <li key={a.name} className="border-b border-line py-2.5">
-            <p className="flex justify-between gap-3"><span className="font-semibold">{a.name}</span><span className="shrink-0 tabular-nums">{a.checked}곳 중 <strong className={a.closed ? "text-gone" : "text-here"}>{a.closed}곳</strong></span></p>
+            <p className="flex justify-between gap-3"><span className="font-semibold">{a.name}</span><span className="shrink-0 tabular-nums">{a.checked.toLocaleString()}곳 중 <strong className={a.closed ? "text-gone" : "text-here"}>{a.closed}곳</strong></span></p>
             <div className="mt-1.5 h-2 bg-paper" aria-hidden><div className="h-full bg-gone" style={{ width: `${(a.closed / a.checked / top) * 100}%` }} /></div>
           </li>
         ))}
       </ul>
+      <p className="text-sm"><a href={categoryLink} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center underline underline-offset-4">GenRank의 카페 카테고리에서 원래 자료 보기</a></p>
     </section>
   );
 }

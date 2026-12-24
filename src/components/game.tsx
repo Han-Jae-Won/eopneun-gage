@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useEffectEvent, useRef, useState, useSyncExternalStore } from "react";
 import { grade, SECONDS, type Pick } from "@/lib/board";
+import { meetPath } from "@/lib/meet";
 import { read, save, serverPast, subscribe } from "@/lib/past";
 import { askedLink, date, NAME, placeOf, shopLink, sinceClosed } from "@/lib/text";
 import type { Shop } from "@/lib/types";
@@ -99,7 +100,8 @@ function Ready(p: GameProps & { played?: number; onStart: () => void }) {
     <div className="pt-3">
       {p.challenge !== null && <p className="mb-3 bg-lamp px-4 py-3 font-semibold leading-6">친구는 이 판에서 10곳 중 {p.challenge}곳을 맞혔습니다. 같은 가게로 겨뤄 보세요.</p>}
       <h1 className="font-sign text-[1.75rem] leading-[1.25] min-[400px]:text-[2.1rem]">AI가 추천한 {p.place && `${p.place} `}카페 10곳,<br />진짜 있는 곳은 몇 곳일까요?</h1>
-      <div className="mt-5"><Shopfront name="여기, 아직 있어요?" tone={(p.no - 1) % 5} /></div>
+      <p className="mt-2 leading-7">내일 만날 카페를 AI에게 물어봤다면, 약속 전날 밤에 해 보세요.</p>
+      <div className="mt-3"><Shopfront name="여기, 아직 있어요?" tone={(p.no - 1) % 5} /></div>
       <button type="button" onClick={p.onStart} className={`${primary} mt-5`}>{p.played === undefined ? "60초 시작" : "한 번 더 하기"}</button>
       <p className="mt-3 text-center leading-7">
         {p.played === undefined ? `${p.no}번째 판입니다. 내일은 다른 10곳이 나옵니다.` : `이 판의 최고 기록은 ${p.played}점입니다. 내일은 다른 10곳이 나옵니다.`}
@@ -155,22 +157,31 @@ function Done(p: GameProps & { picks: (Pick | null)[]; used: number; onRetry: ()
       <h1 className="font-sign text-7xl leading-none">{g.right}점</h1>
       <p className="mt-3 text-xl font-semibold leading-8">AI 추천 10곳 중 {g.closed}곳은 폐업 신고된 곳이었습니다. {g.fooled === 0 ? "하나도 속지 않았습니다." : `당신은 그중 ${g.caught}곳을 알아봤습니다.`}{g.wronged > 0 && ` 대신 영업 중인 ${g.wronged}곳을 없다고 했습니다.`}</p>
       {p.challenge !== null && <p className="mt-3 bg-lamp px-4 py-3 font-semibold">친구는 {p.challenge}점입니다. {g.right > p.challenge ? "당신이 이겼습니다." : g.right === p.challenge ? "비겼습니다." : "이번에는 졌습니다."}</p>}
-      <div className="mt-5 grid grid-cols-2 gap-2">
-        <button type="button" onClick={share} className={`${primary} col-span-2`}>같은 판 친구에게 보내기</button>
+      <section className="mt-5 bg-paper px-4 py-4">
+        <h2 className="font-sign text-2xl">이제 진짜 있는 곳으로 약속을 잡으세요</h2>
+        <p className="mt-1 leading-7">만날 동네를 고르면 영업 중인 카페만 보여 드립니다. 날짜를 정해 친구에게 보내면 됩니다.</p>
+        <a href="#towns" className={`${primary} mt-3 flex items-center justify-center`}>만날 동네 고르기</a>
+      </section>
+      <div className="mt-2 grid grid-cols-2 gap-2">
+        <button type="button" onClick={share} className={second}>같은 판 친구에게 보내기</button>
+        <button type="button" onClick={picture} className={second}>결과 그림 보내기</button>
         <button type="button" onClick={p.onRetry} className={second}>다시 하기</button>
         <a href={`${p.path || "/"}?n=${p.no + 1}`} className={second}>다음 판 하기</a>
       </div>
-      <button type="button" onClick={picture} className={`${second} mt-2 w-full`}>결과 그림 보내기</button>
       <p role="status" className={notice ? "mt-2 text-center font-semibold" : "sr-only"}>{notice}</p>
       <h2 className="mt-8 font-sign text-2xl">이 판에 나온 가게</h2>
       <ul className="mt-2 border-t-2 border-ink">
         {p.shops.map((s, i) => (
           <li key={s.id} className="border-b border-line">
-            <a href={askedLink(s.region)} target="_blank" rel="noreferrer" className="flex min-h-14 items-center justify-between gap-3 py-2">
+            <div className="flex items-center justify-between gap-3 pt-2">
               <span className="min-w-0"><span className={`block font-semibold ${s.answer === "closed" ? "line-through decoration-gone decoration-2" : ""}`}>{s.name}</span>
                 <span className="block text-sm text-sub">{placeOf(s)}, {s.answer === "closed" ? `${date(s.licence.closedOn)} 폐업 신고` : "영업 중"}</span></span>
               <span className={`shrink-0 font-semibold ${p.picks[i] === s.answer ? "text-here" : "text-gone"}`}>{p.picks[i] == null ? "시간 초과" : p.picks[i] === s.answer ? "맞힘" : "틀림"}</span>
-            </a>
+            </div>
+            <p className="flex flex-wrap gap-x-5 text-sm">
+              {s.answer === "open" && <Link href={meetPath({ q: s.region, s: s.id })} className="inline-flex min-h-11 items-center font-semibold text-here underline underline-offset-4">여기로 약속 잡기</Link>}
+              <a href={askedLink(s.region)} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center underline underline-offset-4">GenRank의 AI 답변</a>
+            </p>
           </li>
         ))}
       </ul>

@@ -19,7 +19,7 @@ const bySido = new Map(SIDOS.map((s) => [s, rows.filter((r) => inSido(r.address,
 const asked = new Map<string, Shop | null>();
 const seen = new Set<string>();
 const reasons: Record<string, number> = {};
-/** AI마다 네 주 동안 말한 가게. 어느 주의 답이든 모두 센다. */
+/** AI마다 측정 주 내내 말한 가게. 어느 주의 답이든 모두 센다. */
 const said = new Map<string, Set<string>>();
 for (const { region: slug, cafes } of named) for (const { id, ais } of cafes) for (const ai of ais) said.set(ai, (said.get(ai) ?? new Set()).add(`${slug}|${id}`));
 const licenceOf = new Map<string, string>();
@@ -35,7 +35,7 @@ for (const { region: slug, week, cafes } of named) {
     const before = asked.get(key);
     licenceOf.set(`${slug}|${cafe.id}`, key);
     if (before && before.week > week) continue;
-    asked.set(key, { ...cafe, ais: [...new Set([...(before?.ais ?? []), ...cafe.ais])], region: before?.region ?? slug, week, answer: call.answer, licence: call.licence });
+    asked.set(key, before ? { ...before, ais: [...new Set([...before.ais, ...cafe.ais])] } : { ...cafe, region: slug, week, answer: call.answer, licence: call.licence });
   }
 }
 const shops = [...asked.values()].filter((s) => s !== null);
@@ -46,6 +46,9 @@ const ais = [...said].map(([name, cafes]) => {
 }).sort((a, b) => b.closed / b.checked - a.closed / a.checked || b.checked - a.checked);
 const data: Dataset = { weeks: WEEKS, checkedOn: madeOn, regions: REGIONS.length, asked: asked.size, ais, shops };
 writeFileSync("src/data/shops.json", `${JSON.stringify(data, null, 1)}\n`);
+// 지역 질문의 답을 그때그때 읽어 판정을 붙일 때 쓴다. 값은 shops의 순서다.
+const place = new Map(shops.map((s, i) => [`${s.licence.name}|${s.licence.address}`, i]));
+writeFileSync("src/data/known.json", `${JSON.stringify(Object.fromEntries([...licenceOf].map(([id, key]) => [id, place.get(key)])))}\n`);
 for (const s of closed) console.log([s.region, s.week, s.name, s.licence.name, s.licence.kind, s.licence.licensedOn, s.licence.closedOn, s.licence.address, s.ais.join("/")].join(" | "));
 console.table(ais);
 console.log("문제로 쓰지 않은 까닭", reasons);
