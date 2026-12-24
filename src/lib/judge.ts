@@ -2,7 +2,7 @@ import { isBranch, plain, variants } from "./names.ts";
 import { inRegion } from "./regions.ts";
 import type { Licence, Region } from "./types.ts";
 
-export interface Row extends Licence { open: boolean; council: string }
+export interface Row extends Licence { open: boolean }
 export type Call =
   | { answer: "open" | "closed"; licence: Licence }
   | { answer: "unknown"; reason: string };
@@ -53,5 +53,3 @@ export function judge(name: string, region: Region, rows: Row[], week: string, n
   if (heir) return unknown("폐업 무렵 같은 자리에 새 허가가 나서 이름만 바뀌었을 수 있음");
   return { answer: "closed", licence: strip(last) };
 }
-/** 폐업 후보일 때만 그 주소를 한 번 더 찾는다. */
-export const closedAt = (c: Call) => (c.answer === "closed" ? building(c.licence.address) : null);

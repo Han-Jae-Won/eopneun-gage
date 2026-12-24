@@ -1,35 +1,36 @@
 /**
- * 문제로 쓸 가게(src/data/shops.json)를 다시 만든다. 키는 배포된 서버만 가지고 있고, 이 스크립트는 /api/shops의 결과만 모은다.
- *   npm run shops -- https://배포주소 [이어받을 폴더]
+ * 문제로 쓸 가게(src/data/shops.json)를 만든다. AI가 말한 카페(data/named.json)를 인허가 기록(data/licences.json)과 대조한다.
+ *   npm run shops
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { COLLECTED } from "../src/lib/regions.ts";
-import type { Dataset, RegionCheck } from "../src/lib/types.ts";
+import { readFileSync, writeFileSync } from "node:fs";
+import { judge, type Row } from "../src/lib/judge.ts";
+import { inSido, regionOf, SIDOS } from "../src/lib/regions.ts";
+import type { Dataset, Named, Shop } from "../src/lib/types.ts";
 
-const [site, dir = ".shops"] = process.argv.slice(2);
-if (!site) throw new Error("배포 주소를 적어 주세요.");
-mkdirSync(dir, { recursive: true });
-const load = (file: string) => (existsSync(file) ? (JSON.parse(readFileSync(file, "utf8")) as RegionCheck) : null);
-const checks: RegionCheck[] = [];
-let blocked = false;
-// 폐업 확인만 남은 지역부터 받는다. 하루 한도가 차면 멈추고, 다음에 이어서 받는다.
-const order = [...COLLECTED].sort((a, b) => Number(!load(`${dir}/${a.slug}.json`)) - Number(!load(`${dir}/${b.slug}.json`)));
-for (const { slug } of order) {
-  const file = `${dir}/${slug}.json`;
-  if (!blocked && (load(file)?.waiting ?? 1) > 0) {
-    const res = await fetch(`${site}/api/shops?region=${slug}`);
-    if (res.ok) writeFileSync(file, await res.text());
-    else { console.log(`${slug}: ${res.status}`); blocked = true; }
+const read = <T>(file: string) => JSON.parse(readFileSync(file, "utf8")) as T;
+const named = read<Named[]>("data/named.json");
+const { madeOn, rows, neighbours } = read<{ madeOn: string; rows: Row[]; neighbours: Row[] }>("data/licences.json");
+const week = named[0].week;
+if (named.some((n) => n.week !== week)) throw new Error("측정 주가 섞여 있어 저장하지 않았습니다.");
+
+const bySido = new Map(SIDOS.map((s) => [s, rows.filter((r) => inSido(r.address, s))]));
+const asked = new Map<string, Shop | null>();
+const reasons: Record<string, number> = {};
+for (const { region: slug, cafes } of named) {
+  const region = regionOf(slug)!;
+  for (const cafe of cafes) {
+    const call = judge(cafe.name, region, bySido.get(region.sido)!, week, neighbours);
+    if (call.answer === "unknown") { reasons[call.reason] = (reasons[call.reason] ?? 0) + 1; asked.set(`${slug}|${cafe.id}`, null); continue; }
+    // 광역시 질문과 구 질문에 같은 가게가 함께 나올 수 있어 허가 이름과 주소로 하나만 남긴다.
+    const key = `${call.licence.name}|${call.licence.address}`;
+    const before = asked.get(key);
+    asked.set(key, { ...cafe, ais: [...new Set([...(before?.ais ?? []), ...cafe.ais])], region: before?.region ?? slug, answer: call.answer, licence: call.licence });
   }
-  const c = load(file);
-  if (!c) continue;
-  console.log(`${slug}: ${c.asked}곳 중 영업 ${c.shops.filter((s) => s.answer === "open").length}, 폐업 ${c.shops.filter((s) => s.answer === "closed").length}, 확인 남음 ${c.waiting}`);
-  if (c.waiting === 0) checks.push(c);
 }
-const week = checks[0]?.week;
-if (!week || checks.some((c) => c.week !== week)) throw new Error("끝난 지역이 없거나 측정 주가 섞여 있어 저장하지 않았습니다.");
-// 이웃한 지역에서 같은 가게가 두 번 나올 수 있어 허가 이름과 주소로 하나만 남긴다.
-const shops = [...new Map(checks.flatMap((c) => c.shops).map((s) => [`${s.licence.name}|${s.licence.address}`, s])).values()];
-const data: Dataset = { week, checkedOn: new Date(Date.now() + 9 * 3_600_000).toISOString().slice(0, 10), regions: checks.length, asked: checks.reduce((n, c) => n + c.asked, 0), shops };
+const shops = [...asked.values()].filter((s) => s !== null);
+const closed = shops.filter((s) => s.answer === "closed");
+const data: Dataset = { week, checkedOn: madeOn, regions: named.length, asked: asked.size, shops };
 writeFileSync("src/data/shops.json", `${JSON.stringify(data, null, 1)}\n`);
-console.log(`저장: ${COLLECTED.length}개 지역 중 ${checks.length}개, 가게 ${shops.length}곳, 폐업 ${shops.filter((s) => s.answer === "closed").length}곳`);
+for (const s of closed) console.log([s.region, s.name, s.licence.name, s.licence.kind, s.licence.licensedOn, s.licence.closedOn, s.licence.address, s.ais.join("/")].join(" | "));
+console.log("문제로 쓰지 않은 까닭", reasons);
+console.log(`저장: ${named.length}개 지역, AI가 말한 카페 ${asked.size}곳, 확인한 가게 ${shops.length}곳, 폐업 ${closed.length}곳`);

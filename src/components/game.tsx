@@ -111,7 +111,7 @@ function Mixed({ total, week, checkedOn }: GameProps) {
   return (
     <p className="mt-6 border-t border-line pt-4 text-sm leading-6 text-sub">
       폐업한 곳은 한 판에 3~5곳씩 일부러 섞었습니다. 실제로는 AI가 추천한 카페 중 기록을 확인한 {total.checked.toLocaleString()}곳에서 {total.closed}곳이 폐업 신고된 곳이었습니다.
-      {" "}AI 답변은 {date(week)} 주, 인허가 기록은 {date(checkedOn)} 기준입니다. <Link href="/rules" className="text-ink underline underline-offset-4">어떻게 판정했나요?</Link>
+      {" "}AI 답변은 {date(week)} 주, 인허가 기록은 {date(checkedOn)}에 받은 파일 기준입니다. <Link href="/rules" className="text-ink underline underline-offset-4">어떻게 판정했나요?</Link>
     </p>
   );
 }

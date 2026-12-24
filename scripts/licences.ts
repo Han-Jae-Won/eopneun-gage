@@ -44,11 +44,11 @@ async function* records(path: string): AsyncGenerator<string[]> {
   if (field || row.length) { row.push(field); yield row; }
 }
 
-const COLUMNS = { name: ["사업장명"], road: ["도로명주소", "도로명전체주소"], lot: ["지번주소", "소재지전체주소"], state: ["영업상태명"], closed: ["폐업일자"], licensed: ["인허가일자"], kind: ["업태구분명"], council: ["개방자치단체코드"] };
+const COLUMNS = { name: ["사업장명"], road: ["도로명주소", "도로명전체주소"], lot: ["지번주소", "소재지전체주소"], state: ["영업상태명"], closed: ["폐업일자"], licensed: ["인허가일자"], kind: ["업태구분명"] };
 type Raw = Record<keyof typeof COLUMNS, string>;
 const date = (v: string) => v.trim().replace(/^(\d{4})(\d{2})(\d{2})/, "$1-$2-$3").slice(0, 10);
 const toRow = (r: Raw, service: string, address = r.road || r.lot): Row => ({
-  name: r.name, address, service, kind: r.kind, council: r.council, licensedOn: date(r.licensed), closedOn: date(r.closed),
+  name: r.name, address, service, kind: r.kind, licensedOn: date(r.licensed), closedOn: date(r.closed),
   open: /영업|정상|휴업/.test(r.state) && !/폐업|취소|말소|삭제|전출/.test(r.state),
 });
 async function each(visit: (raw: Raw, service: string) => void) {

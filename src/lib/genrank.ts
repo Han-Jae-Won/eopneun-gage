@@ -1,7 +1,7 @@
 import "server-only";
 
 export const CATEGORY = "places-cafes";
-/** 문제에 쓰는 측정 주. 인허가 조회 한도 때문에 대조에 며칠이 걸려, 그 사이 새 측정이 섞이지 않게 고정한다. */
+/** 문제에 쓰는 측정 주. 인허가 파일과 날짜를 맞추려고 고정하고, 자료를 새로 만들 때 바꾼다. */
 export const WEEK = "2026-12-20";
 interface Result {
   week_start: string;

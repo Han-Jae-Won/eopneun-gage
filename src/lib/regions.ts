@@ -1,5 +1,4 @@
 import list from "../data/regions.json" with { type: "json" };
-import councils from "../data/councils.json" with { type: "json" };
 import type { Region } from "./types.ts";
 
 export const REGIONS = list as Region[];
@@ -41,13 +40,3 @@ export function inRegion(address: string, region: Region): boolean {
 
 /** 주소가 이 시도 안인가 */
 export const inSido = (address: string, sido: string) => SIDO[sido].heads.includes(address.trim().split(/\s+/)[0]);
-
-/** 인허가 자료의 자치단체 코드. 새 조회 서비스는 시군구 코드 없이는 결과를 주지 않는다. */
-const CODES = councils as Record<string, Record<string, string>>;
-export function councilsOf(region: Region): string[] {
-  const all = CODES[region.sido];
-  return region.name ? [all[region.name.split(" ")[0]]] : Object.values(all);
-}
-export const neighbourCouncils = (region: Region) => { const own = councilsOf(region); return Object.values(CODES[region.sido]).filter((c) => !own.includes(c)); };
-/** 문제를 모으는 지역. 광역시 전체 질문은 구마다 따로 조회해야 해서 하루 한도를 많이 써, 구 단위 질문으로 대신한다. */
-export const COLLECTED = REGIONS.filter((r) => councilsOf(r).length <= 2);
