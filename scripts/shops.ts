@@ -19,6 +19,10 @@ const bySido = new Map(SIDOS.map((s) => [s, rows.filter((r) => inSido(r.address,
 const asked = new Map<string, Shop | null>();
 const seen = new Set<string>();
 const reasons: Record<string, number> = {};
+/** AI마다 네 주 동안 말한 가게. 어느 주의 답이든 모두 센다. */
+const said = new Map<string, Set<string>>();
+for (const { region: slug, cafes } of named) for (const { id, ais } of cafes) for (const ai of ais) said.set(ai, (said.get(ai) ?? new Set()).add(`${slug}|${id}`));
+const licenceOf = new Map<string, string>();
 for (const { region: slug, week, cafes } of named) {
   const region = regionOf(slug)!;
   for (const cafe of cafes) {
@@ -29,14 +33,20 @@ for (const { region: slug, week, cafes } of named) {
     // 광역시 질문과 구 질문에 같은 가게가 함께 나올 수 있어 허가 이름과 주소로 하나만 남긴다.
     const key = `${call.licence.name}|${call.licence.address}`;
     const before = asked.get(key);
+    licenceOf.set(`${slug}|${cafe.id}`, key);
     if (before && before.week > week) continue;
     asked.set(key, { ...cafe, ais: [...new Set([...(before?.ais ?? []), ...cafe.ais])], region: before?.region ?? slug, week, answer: call.answer, licence: call.licence });
   }
 }
 const shops = [...asked.values()].filter((s) => s !== null);
 const closed = shops.filter((s) => s.answer === "closed");
-const data: Dataset = { weeks: WEEKS, checkedOn: madeOn, regions: REGIONS.length, asked: asked.size, shops };
+const ais = [...said].map(([name, cafes]) => {
+  const keys = new Set([...cafes].flatMap((c) => licenceOf.get(c) ?? []));
+  return { name, checked: keys.size, closed: [...keys].filter((k) => asked.get(k)?.answer === "closed").length };
+}).sort((a, b) => b.closed / b.checked - a.closed / a.checked || b.checked - a.checked);
+const data: Dataset = { weeks: WEEKS, checkedOn: madeOn, regions: REGIONS.length, asked: asked.size, ais, shops };
 writeFileSync("src/data/shops.json", `${JSON.stringify(data, null, 1)}\n`);
 for (const s of closed) console.log([s.region, s.week, s.name, s.licence.name, s.licence.kind, s.licence.licensedOn, s.licence.closedOn, s.licence.address, s.ais.join("/")].join(" | "));
+console.table(ais);
 console.log("문제로 쓰지 않은 까닭", reasons);
 console.log(`저장: ${WEEKS.length}주, ${REGIONS.length}개 지역, AI가 말한 카페 ${asked.size}곳, 확인한 가게 ${shops.length}곳, 폐업 ${closed.length}곳`);

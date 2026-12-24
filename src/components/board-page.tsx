@@ -2,6 +2,7 @@ import Link from "next/link";
 import { board, boardNo, playable, readScore } from "@/lib/board";
 import { closedCount, data, openSidos, poolOf } from "@/lib/data";
 import { sidoLabel } from "@/lib/regions";
+import { ByAi } from "./by-ai";
 import { Game } from "./game";
 
 type Query = Record<string, string | string[] | undefined>;
@@ -30,6 +31,7 @@ export function BoardPage({ sido, query }: { sido: string | null; query: Query }
           </ul>
         </nav>
       )}
+      {!sido && <ByAi />}
     </>
   );
 }

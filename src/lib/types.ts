@@ -17,7 +17,7 @@ export interface Shop {
   licence: Licence;
 }
 
-export interface Dataset { /** 측정 주, 최근 주부터 */ weeks: string[]; checkedOn: string; /** AI에 물은 지역 수 */ regions: number; asked: number; shops: Shop[] }
+export interface Dataset { /** 측정 주, 최근 주부터 */ weeks: string[]; checkedOn: string; /** AI에 물은 지역 수 */ regions: number; asked: number; /** AI별로 기록을 확인한 가게와 그중 폐업 신고된 가게 수 */ ais: { name: string; checked: number; closed: number }[]; shops: Shop[] }
 
 /** 지역 질문 하나에 AI들이 말한 카페 이름 */
 export interface Named { region: string; week: string; cafes: { id: string; slug: string; name: string; ais: string[] }[] }

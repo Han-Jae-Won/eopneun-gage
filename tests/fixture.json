@@ -5,6 +5,19 @@
  ],
  "checkedOn": "2026-12-24",
  "asked": 140,
+ "regions": 6,
+ "ais": [
+  {
+   "name": "가",
+   "checked": 40,
+   "closed": 4
+  },
+  {
+   "name": "나",
+   "checked": 30,
+   "closed": 0
+  }
+ ],
  "shops": [
   {
    "id": "t0",
@@ -1831,6 +1844,5 @@
    },
    "week": "2026-12-20"
   }
- ],
- "regions": 6
+ ]
 }
