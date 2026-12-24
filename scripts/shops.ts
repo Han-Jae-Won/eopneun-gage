@@ -10,19 +10,21 @@ const [site, dir = ".shops"] = process.argv.slice(2);
 if (!site) throw new Error("배포 주소를 적어 주세요.");
 mkdirSync(dir, { recursive: true });
 const checks: RegionCheck[] = [];
-for (const { slug } of REGIONS) {
+// 시군구 지역이 호출을 덜 쓰므로 먼저 받는다.
+for (const { slug } of [...REGIONS].sort((a, b) => Number(!a.name) - Number(!b.name))) {
   const file = `${dir}/${slug}.json`;
-  if (!existsSync(file)) {
+  // 폐업 확인을 못 마친 지역은 다시 받는다.
+  if (!existsSync(file) || (JSON.parse(readFileSync(file, "utf8")) as RegionCheck).waiting > 0) {
     const res = await fetch(`${site}/api/shops?region=${slug}`);
     if (!res.ok) { console.log(`${slug}: ${res.status}, 다음에 다시 받습니다.`); continue; }
     writeFileSync(file, await res.text());
   }
   const c = JSON.parse(readFileSync(file, "utf8")) as RegionCheck;
   checks.push(c);
-  console.log(`${slug}: ${c.asked}곳 중 영업 ${c.shops.filter((s) => s.answer === "open").length}, 폐업 ${c.shops.filter((s) => s.answer === "closed").length}`);
+  console.log(`${slug}: ${c.asked}곳 중 영업 ${c.shops.filter((s) => s.answer === "open").length}, 폐업 ${c.shops.filter((s) => s.answer === "closed").length}, 확인 남음 ${c.waiting}`);
 }
 const week = checks[0]?.week;
-if (checks.length !== REGIONS.length || checks.some((c) => c.week !== week)) throw new Error("빠진 지역이 있거나 측정 주가 섞여 있어 저장하지 않았습니다.");
+if (checks.length !== REGIONS.length || checks.some((c) => c.week !== week || c.waiting > 0)) throw new Error("빠진 지역이나 확인이 남은 가게가 있거나 측정 주가 섞여 있어 저장하지 않았습니다.");
 // 시와 그 안의 구에서 같은 가게가 두 번 나올 수 있어 허가 이름과 주소로 하나만 남긴다.
 const shops = [...new Map(checks.flatMap((c) => c.shops).map((s) => [`${s.licence.name}|${s.licence.address}`, s])).values()];
 const data: Dataset = { week, checkedOn: new Date(Date.now() + 9 * 3_600_000).toISOString().slice(0, 10), asked: checks.reduce((n, c) => n + c.asked, 0), shops };
