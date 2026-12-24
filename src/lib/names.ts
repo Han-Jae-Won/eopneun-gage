@@ -1,6 +1,6 @@
 import { SIDOS, sidoLabel } from "./regions.ts";
 
-const squash = (s: string) => s.normalize("NFKC").toLowerCase().replace(/[^0-9a-z가-힣]/g, "");
+export const squash = (s: string) => s.normalize("NFKC").toLowerCase().replace(/[^0-9a-z가-힣]/g, "");
 
 /** 괄호 설명과 기호, 띄어쓰기만 없앤다. 비슷한 이름은 같은 가게로 보지 않는다. */
 export const plain = (name: string) => squash(name.replace(/\(.*?\)|\[.*?\]/g, " "));

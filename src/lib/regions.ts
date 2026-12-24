@@ -39,6 +39,9 @@ export function inRegion(address: string, region: Region): boolean {
   return !rule.districts || rule.districts.includes(words[1]);
 }
 
+/** 주소가 이 시도 안인가 */
+export const inSido = (address: string, sido: string) => SIDO[sido].heads.includes(address.trim().split(/\s+/)[0]);
+
 /** 인허가 자료의 자치단체 코드. 새 조회 서비스는 시군구 코드 없이는 결과를 주지 않는다. */
 const CODES = councils as Record<string, Record<string, string>>;
 export function councilsOf(region: Region): string[] {

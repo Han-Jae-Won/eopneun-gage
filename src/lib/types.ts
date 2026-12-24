@@ -19,3 +19,6 @@ export interface Shop {
 export interface RegionCheck { region: string; week: string; asked: number; waiting: number; shops: Shop[] }
 
 export interface Dataset { week: string; checkedOn: string; /** 대조를 끝낸 지역 수 */ regions: number; asked: number; shops: Shop[] }
+
+/** 지역 질문 하나에 AI들이 말한 카페 이름 */
+export interface Named { region: string; week: string; cafes: { id: string; slug: string; name: string; ais: string[] }[] }
