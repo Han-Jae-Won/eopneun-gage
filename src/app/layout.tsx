@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
-import { NAME, SITE } from "@/lib/text";
+import { data } from "@/lib/data";
+import { date, NAME, SITE, span } from "@/lib/text";
 import "@fontsource/do-hyeon/400.css";
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "./globals.css";
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="mx-auto max-w-lg">
             <p>AI 추천 자료: <a className="underline underline-offset-4" href="https://www.genrank.com/ko-kr">GenRank.com</a></p>
             <p>영업과 폐업 기록: 행정안전부 지방행정 인허가 자료(공공데이터포털)</p>
+            {data.shops.length > 0 && <p>자료 기준: AI 답변은 {span(data.weeks)}, 인허가 기록은 {date(data.checkedOn)}에 받은 파일</p>}
             <p>대조와 판정은 이 게임이 한 것이며, 두 기관의 발표가 아닙니다.</p>
           </div>
         </footer>

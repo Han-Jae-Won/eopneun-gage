@@ -4,12 +4,14 @@ import Link from "next/link";
 import { useEffect, useEffectEvent, useRef, useState, useSyncExternalStore } from "react";
 import { grade, SECONDS, type Pick } from "@/lib/board";
 import { read, save, serverPast, subscribe } from "@/lib/past";
-import { askedLink, date, NAME, placeOf, shopLink, sinceClosed, span } from "@/lib/text";
+import { askedLink, date, NAME, placeOf, shopLink, sinceClosed } from "@/lib/text";
 import type { Shop } from "@/lib/types";
 import { Shopfront } from "./shopfront";
 
 export interface GameProps {
-  shops: Shop[]; no: number; weeks: string[]; checkedOn: string;
+  shops: Shop[]; no: number;
+  /** 페이지의 시도. 전국이면 null */
+  sido: string | null;
   /** 판 이름과 주소. 전국 판은 "", 시도 판은 "/r/busan" */
   place: string; path: string;
   challenge: number | null;
@@ -107,11 +109,10 @@ function Ready(p: GameProps & { played?: number; onStart: () => void }) {
   );
 }
 
-function Mixed({ total, weeks, checkedOn }: GameProps) {
+function Mixed({ total }: GameProps) {
   return (
     <p className="mt-6 border-t border-line pt-4 text-sm leading-6 text-sub">
-      폐업한 곳은 한 판에 3~5곳씩 일부러 섞었습니다. 실제로는 AI가 추천한 카페 중 기록을 확인한 {total.checked.toLocaleString()}곳에서 {total.closed}곳이 폐업 신고된 곳이었습니다.
-      {" "}AI 답변은 {span(weeks)}, 인허가 기록은 {date(checkedOn)}에 받은 파일 기준입니다. <Link href="/rules" className="text-ink underline underline-offset-4">어떻게 판정했나요?</Link>
+      실제로는 확인한 {total.checked.toLocaleString()}곳 중 {total.closed}곳이 폐업한 곳이고, 게임에는 3~5곳씩 일부러 섞었습니다. <Link href="/rules" className="text-ink underline underline-offset-4">어떻게 판정했나요?</Link>
     </p>
   );
 }
@@ -125,6 +126,23 @@ function Done(p: GameProps & { picks: (Pick | null)[]; used: number; onRetry: ()
   async function copy() {
     try { await navigator.clipboard.writeText(`${text}\n${url()}`); setNotice("글과 링크를 복사했습니다."); }
     catch { setNotice("복사가 막혀 있습니다. 주소창의 주소를 보내 주세요."); }
+  }
+  async function picture() {
+    const card = new URLSearchParams({ n: String(p.no), m: p.shops.map((s, i) => (p.picks[i] === s.answer ? "1" : "0")).join(""), ...(p.sido && { r: p.sido }) });
+    try {
+      const res = await fetch(`/api/card?${card}`);
+      if (!res.ok) throw new Error();
+      const file = new File([await res.blob()], `${NAME} ${p.no}번째 판.png`, { type: "image/png" });
+      if (navigator.canShare?.({ files: [file] })) return await navigator.share({ files: [file] });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(file);
+      a.download = file.name;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
+      setNotice("결과 그림을 저장했습니다.");
+    } catch (e) {
+      if (!(e instanceof DOMException && e.name === "AbortError")) setNotice("그림을 만들지 못했습니다. 잠시 뒤 다시 눌러 주세요.");
+    }
   }
   async function share() {
     if (!navigator.share) return copy();
@@ -142,6 +160,7 @@ function Done(p: GameProps & { picks: (Pick | null)[]; used: number; onRetry: ()
         <button type="button" onClick={p.onRetry} className={second}>다시 하기</button>
         <a href={`${p.path || "/"}?n=${p.no + 1}`} className={second}>다음 판 하기</a>
       </div>
+      <button type="button" onClick={picture} className={`${second} mt-2 w-full`}>결과 그림 보내기</button>
       <p role="status" className={notice ? "mt-2 text-center font-semibold" : "sr-only"}>{notice}</p>
       <h2 className="mt-8 font-sign text-2xl">이 판에 나온 가게</h2>
       <ul className="mt-2 border-t-2 border-ink">

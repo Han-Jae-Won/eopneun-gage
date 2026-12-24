@@ -40,3 +40,11 @@ export function inRegion(address: string, region: Region): boolean {
 
 /** 주소가 이 시도 안인가 */
 export const inSido = (address: string, sido: string) => SIDO[sido].heads.includes(address.trim().split(/\s+/)[0]);
+
+/** 폐업이 적은 시도는 이웃 시도와 묶어 판을 만든다. */
+export const BLOCKS: { label: string; sidos: string[] }[] = [
+  { label: "수도권", sidos: ["seoul", "gyeonggi", "incheon"] },
+  { label: "영남", sidos: ["busan", "daegu", "ulsan", "gyeongbuk", "gyeongnam"] },
+  { label: "충청", sidos: ["daejeon", "sejong", "chungbuk", "chungnam"] },
+  { label: "호남·제주", sidos: ["gwangju", "jeonbuk", "jeonnam", "jeju"] },
+];

@@ -6,7 +6,7 @@ export function ByAi() {
   return (
     <section className="mt-9">
       <h2 className="font-sign text-2xl">어느 AI가 없는 가게를 말했을까요?</h2>
-      <p className="mt-1 leading-7">AI가 추천한 카페 중 기록을 확인한 곳과, 그중 폐업 신고된 곳입니다.</p>
+      <p className="mt-1 leading-7">AI가 추천한 카페 중 기록을 확인한 곳과, 그중 폐업 신고된 곳입니다. 막대는 비율이고, 가장 긴 막대가 {(top * 100).toFixed(1)}%입니다.</p>
       <ul className="mt-3 border-t-2 border-ink">
         {data.ais.map((a) => (
           <li key={a.name} className="border-b border-line py-2.5">

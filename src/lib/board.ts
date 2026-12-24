@@ -9,6 +9,9 @@ export type Pick = "open" | "closed";
 export const kstDay = (now: number) => new Date(now + 9 * 3_600_000).toISOString().slice(0, 10);
 export const boardNo = (now: number) => Math.max(1, Math.round((Date.parse(kstDay(now)) - Date.parse(FIRST_DAY)) / 86_400_000) + 1);
 
+/** 판 번호가 붙은 날. 아직 오지 않은 날의 판을 미리 할 때는 날짜를 붙이지 않는다. */
+export const boardDay = (no: number, now: number) => (no <= boardNo(now) ? new Date(Date.parse(FIRST_DAY) + (no - 1) * 86_400_000).toISOString().slice(0, 10) : null);
+
 function random(seed: string) {
   let h = 2166136261;
   for (const c of seed) h = Math.imul(h ^ c.codePointAt(0)!, 16777619);
@@ -53,6 +56,8 @@ export function grade(set: Shop[], picks: (Pick | null)[]) {
   const wronged = set.filter((s, i) => s.answer === "open" && picks[i] === "closed").length;
   return { right, closed, caught, fooled: closed - caught, wronged };
 }
+/** 결과 그림에 쓸 맞힘과 틀림. 가게 이름은 넣지 않아 친구의 정답을 미리 알려 주지 않는다. */
+export const readMarks = (raw: string | null): boolean[] | null => (raw && /^[01]{10}$/.test(raw) ? [...raw].map((c) => c === "1") : null);
 /** 공유 링크의 점수. 판 번호와 함께 있을 때만 쓴다. */
 export function readScore(raw: string | undefined): number | null {
   return raw && /^(\d|10)$/.test(raw) ? Number(raw) : null;

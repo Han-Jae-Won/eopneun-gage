@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { board, boardNo, grade, playable, readScore, SIZE } from "@/lib/board";
+import { board, boardDay, boardNo, grade, playable, readMarks, readScore, SIZE } from "@/lib/board";
 import { readCafes } from "@/lib/genrank";
 import type { Shop } from "@/lib/types";
 import fixture from "./fixture.json";
@@ -44,4 +44,10 @@ it("GenRank 답변에서 카페마다 말한 AI를 한 번씩 모은다", () => 
   const got = readCafes({ week_start: "2026-12-20", models: [{ model_id: "a", name: "A" }, { model_id: "b", name: "B" }], responses: [
     { model_id: "a", status: "ok", entities: [e, e] }, { model_id: "b", status: "ok", entities: [e] }, { model_id: "b", status: "failed", entities: [{ ...e, id: "2" }] }] });
   expect(got.cafes).toEqual([{ ...e, ais: ["A", "B"] }]);
+});
+it("판 날짜는 온 날까지만 붙이고, 결과 표시는 열 칸만 받는다", () => {
+  const now = Date.parse("2026-12-25T03:00:00Z");
+  expect([boardDay(1, now), boardDay(2, now), boardDay(3, now)]).toEqual(["2026-12-24", "2026-12-25", null]);
+  expect(readMarks("1010101010")?.filter(Boolean)).toHaveLength(5);
+  expect([readMarks("101"), readMarks("10101010102"), readMarks(null)]).toEqual([null, null, null]);
 });

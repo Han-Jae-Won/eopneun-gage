@@ -10,7 +10,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   const score = q.n ? readScore(String(q.c ?? "")) : null;
   if (score === null) return { alternates: { canonical: "/" } };
   const title = `나는 ${score}점, 너는 몇 점?`;
-  return { title, alternates: { canonical: "/" }, openGraph: { title: `${title} ${NAME}`, images: [{ url: `/api/card?c=${score}`, width: 1200, height: 630 }] } };
+  return { title, alternates: { canonical: "/" }, openGraph: { title: `${title} ${NAME}`, images: [{ url: `/api/card?c=${score}&n=${encodeURIComponent(String(q.n))}`, width: 1200, height: 630 }] } };
 }
 export default async function Page({ searchParams }: Props) {
   return <BoardPage sido={null} query={await searchParams} />;
