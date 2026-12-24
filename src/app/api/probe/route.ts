@@ -1,19 +1,25 @@
 import { readKey } from "@/lib/licence";
 
-/** 임시: 새 조회 서비스가 받는 조건 모양을 확인한다. */
-export async function GET() {
-  const key = readKey(process.env.DATAGOKR_KEY);
-  const tries: Record<string, string>[] = [
-    {}, { "cond[BPLC_NM::LIKE]": "스타벅스" }, { "cond[BPLC_NM::LIKE]": "%스타벅스%" }, { "cond[bplc_nm::LIKE]": "스타벅스" }, { BPLC_NM: "스타벅스" }, { bplcNm: "스타벅스" }, { "cond[BPLC_NM::EQ]": "스타벅스" },
-    { "cond[ROAD_NM_ADDR::LIKE]": "부산광역시" }, { "cond[OPN_ATMY_GRP_CD::EQ]": "3410000" }, { "cond[SALS_STTS_CD::EQ]": "03" },
-  ];
-  const out = [];
-  for (const path of ["rest_cafes_v2/info_v2", "general_restaurants_v2/info_v2"]) for (const t of tries) {
-    const q = new URLSearchParams({ serviceKey: key, pageNo: "1", numOfRows: "1", returnType: "json", ...t });
-    try {
-      const r = await fetch(`https://apis.data.go.kr/1741000/${path}?${q}`, { cache: "no-store", signal: AbortSignal.timeout(9000) });
-      out.push([path, Object.entries(t).flat().join("="), r.status, (await r.text()).replaceAll(key, "").slice(0, Object.keys(t).length ? 420 : 1900)]);
-    } catch { out.push([path, Object.entries(t).flat().join("="), "끊김"]); }
-  }
-  return Response.json(out);
+export const maxDuration = 300;
+/** 임시: 시군구 이름과 자치단체 코드의 짝을 제과점 기록에서 모은다. */
+export async function GET(request: Request) {
+  const key = readKey(process.env.DATAGOKR_KEY), u = new URL(request.url).searchParams;
+  const head = u.get("head") ?? "", size = u.get("size") ?? "100";
+  const page = async (p: number) => {
+    const q = new URLSearchParams({ serviceKey: key, pageNo: String(p), numOfRows: size, returnType: "json", "cond[ROAD_NM_ADDR::LIKE]": head });
+    for (let i = 0; i < 4; i++) try {
+      const r = await fetch(`https://apis.data.go.kr/1741000/bakeries/info?${q}`, { cache: "no-store", signal: AbortSignal.timeout(15000) });
+      if (r.ok) return (await r.json()).response.body as { totalCount: number; items: { item: Record<string, string>[] } };
+    } catch { /* 다시 부른다 */ }
+    return null;
+  };
+  const first = await page(1);
+  if (!first) return Response.json({ error: "끊김" });
+  const got = first.items.item.length, pages = Math.ceil(first.totalCount / Math.max(got, 1));
+  const all = [...first.items.item];
+  let lost = 0;
+  for (let p = 2; p <= Math.min(pages, 60); p += 8) for (const b of await Promise.all(Array.from({ length: Math.min(8, pages - p + 1) }, (_, i) => page(p + i)))) { if (b) all.push(...b.items.item); else lost++; }
+  const map: Record<string, Record<string, number>> = {};
+  for (const x of all) { const w = x.ROAD_NM_ADDR.split(" "); const n = `${w[0]} ${w[1]}`; (map[n] ??= {})[x.OPN_ATMY_GRP_CD] = (map[n][x.OPN_ATMY_GRP_CD] ?? 0) + 1; }
+  return Response.json({ total: first.totalCount, got, pages, lost, map });
 }
